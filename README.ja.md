@@ -18,7 +18,7 @@ Ruby gem [rqrcode](https://github.com/whomwah/rqrcode)（rqrcode 3.2.0 / rqrcode
 loco_rqrcode = "0.1"
 ```
 
-[![デモ：ブラウザでの各レンダラーと、Ruby と Rust で同じ SVG ハッシュ](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/demo.png)](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)
+https://github.com/user-attachments/assets/67645b38-ef0a-4983-9561-13cea46c30d2
 
 ▶ [1 分のデモ動画を見る](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)：ブラウザでの各レンダラー、ターミナルに出力した QR コード、Ruby gem と Rust で同じ SHA-256、そしてベンチマーク。
 
