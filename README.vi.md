@@ -13,7 +13,7 @@
 
 Đã quen rqrcode thì dùng crate này không cần học thêm: cùng tên method, cùng tên option, cùng giá trị mặc định, và **output trùng từng byte**. Điều này được kiểm chứng bằng fixture sinh từ chính gem thật. Crate được làm cho người dùng [Loco](https://loco.rs), nhưng dùng được trong mọi project Rust.
 
-[![Demo: các renderer trên trình duyệt, và cùng mã băm SVG từ Ruby và Rust](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/demo.png)](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)
+https://github.com/user-attachments/assets/beb228dd-481c-4c4f-b192-9cd9ba20d039
 
 ▶ [Xem video demo 1 phút](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4): các renderer trên trình duyệt, QR in ra terminal, cùng một mã SHA-256 từ gem Ruby và từ Rust, và benchmark.
 
