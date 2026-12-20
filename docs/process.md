@@ -44,3 +44,15 @@ Ghi lại trong lúc làm. Chỉ chứa những gì đã thực sự áp dụng 
 
 - Runner mới của GitHub chỉ có bản Ruby vá mới nhất của mỗi series. Muốn dùng một bản vá cụ thể đã khóa (3.2.1) thì phải chọn image cũ hơn (`ubuntu-24.04`).
 - fixtures-drift xanh trên Linux cho thấy fixture sinh trên macOS tái tạo được giống hệt trên Linux.
+
+## 7. Sau khi port xong: xóa phần Ruby
+
+- Gắn tag (`ruby-fixtures-3.2.0`) trên `main` **sau khi merge**, rồi xóa `fixtures/ruby/` và job fixtures-drift trong một PR riêng. Fixture JSON được giữ lại cho `cargo test`.
+- Khôi phục để sinh lại fixture (ví dụ khi nâng phiên bản gem):
+
+  ```sh
+  git checkout ruby-fixtures-3.2.0 -- fixtures/ruby
+  cd fixtures/ruby && bundle exec ruby generate.rb
+  ```
+
+- Giới hạn: sau khi xóa, không còn gì kiểm các khối Ruby trong README, và fixture không còn được đối chiếu lại với gem trên CI.

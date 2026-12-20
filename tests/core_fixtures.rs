@@ -1,4 +1,5 @@
-//! Replays the fixtures generated from the real gem (fixtures/ruby/generate.rb)
+//! Replays the fixtures generated from the real gem (generate.rb, see tag
+//! `ruby-fixtures-3.2.0`)
 //! and requires byte-identical results.
 
 mod common;
