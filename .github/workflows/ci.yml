@@ -13,7 +13,7 @@ jobs:
       matrix:
         toolchain: [stable, "1.85"] # 1.85 = rust-version in Cargo.toml
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.toolchain }}
@@ -26,12 +26,13 @@ jobs:
 
   # Fixtures must be exactly what the pinned gem produces: regenerate and diff.
   fixtures-drift:
-    runs-on: ubuntu-latest
+    # Newer images only ship the latest Ruby patch; 3.2.1 (.ruby-version) needs 24.04.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: fixtures/ruby
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: .ruby-version

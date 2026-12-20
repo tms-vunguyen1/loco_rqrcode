@@ -15,4 +15,4 @@ mod qr_rs_block;
 mod qr_segment;
 mod qr_util;
 
-pub use qr_code::{Data, Error, Level, Mode, QRCode, QRCodeOptions, Result, Segment};
+pub use qr_code::{Data, Error, Level, Mode, QRCode, QRCodeOptions, Result, Segment, ToSOptions};

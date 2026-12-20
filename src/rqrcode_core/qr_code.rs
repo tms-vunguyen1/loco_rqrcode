@@ -379,6 +379,62 @@ impl QRCode {
     pub fn mode(&self) -> Mode {
         self.mode
     }
+
+    /// Ruby: `to_s(dark: "x", light: " ", quiet_zone_size: 0)`.
+    pub fn to_s(&self, options: impl FnOnce(ToSOptions) -> ToSOptions) -> String {
+        let options = options(ToSOptions::default());
+        let dark = options.dark.as_deref().unwrap_or("x");
+        let light = options.light.as_deref().unwrap_or(" ");
+        let quiet_zone_size = options.quiet_zone_size.unwrap_or(0);
+
+        let mut rows: Vec<String> = self
+            .modules
+            .iter()
+            .map(|row| {
+                let mut cols = light.repeat(quiet_zone_size);
+                for col in row {
+                    cols.push_str(if *col { dark } else { light });
+                }
+                cols
+            })
+            .collect();
+
+        // ruby: light * (rows.first.length / light.size), lengths in characters.
+        // Not in Ruby: an empty `light` raises ZeroDivisionError there; here
+        // the quiet rows are empty instead.
+        for _ in 0..quiet_zone_size {
+            let first_len = rows[0].chars().count();
+            let count = first_len.checked_div(light.chars().count()).unwrap_or(0);
+            rows.insert(0, light.repeat(count));
+            let first_len = rows[0].chars().count();
+            let count = first_len.checked_div(light.chars().count()).unwrap_or(0);
+            rows.push(light.repeat(count));
+        }
+        rows.join("\n")
+    }
+}
+
+/// Options for `to_s`: `dark`, `light`, `quiet_zone_size`.
+#[derive(Default, Clone, Debug)]
+pub struct ToSOptions {
+    dark: Option<String>,
+    light: Option<String>,
+    quiet_zone_size: Option<usize>,
+}
+
+impl ToSOptions {
+    pub fn dark(mut self, v: impl Into<String>) -> Self {
+        self.dark = Some(v.into());
+        self
+    }
+    pub fn light(mut self, v: impl Into<String>) -> Self {
+        self.light = Some(v.into());
+        self
+    }
+    pub fn quiet_zone_size(mut self, v: usize) -> Self {
+        self.quiet_zone_size = Some(v);
+        self
+    }
 }
 
 // ruby: QRCode#minimum_version

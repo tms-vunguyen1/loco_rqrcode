@@ -42,10 +42,25 @@
 - Không port `inspect` (Ruby in ra địa chỉ object, không tất định) và `dark?` (đã deprecated).
 - `level` dạng chuỗi (`"m"`) không có trong Rust, phải dùng `Level::M`.
 
-### Việc tiếp theo (mốc 2)
+## 20/12/2026: Mốc 2–6 (renderers và docs), nhánh `feat/renderers`, PR #1
 
-- `to_s(dark:, light:, quiet_zone_size:)` cho cả core và wrapper.
-  - Lưu ý: Ruby chia cho `light.size`. Khi `light: ""` và `quiet_zone_size > 0` thì Ruby raise ZeroDivisionError. Cần quyết định cách xử lý.
-- Thêm nhóm fixture renderer vào `generate.rb`.
-- Ghi lại `to_s` và `as_*` từ bộ spec gốc của rqrcode v3.2.0 bằng cách mở rộng `record_upstream.rb`.
-- `Cargo.toml` chưa có `repository`/`homepage` vì chưa có URL repo GitHub.
+- Đã push mốc 1 lên `main` (được bạn duyệt). CI lần đầu: job rust xanh, fixtures-drift đỏ vì ubuntu-26.04 không có Ruby 3.2.1. Đã sửa bằng cách cho job chạy trên `ubuntu-24.04`. CI trên PR #1 xanh cả 3 job.
+- Port `to_s`, `as_ansi`, `as_html`, `as_svg` (rect và path) 1:1.
+  - Fixture `render.json` có 343 ca. `render_upstream.json` có 36 lời gọi ghi lại từ bộ rspec gốc của rqrcode v3.2.0.
+  - Tất cả khớp tuyệt đối.
+  - Mutation test: 5 trên 6 mutation làm test đỏ. Mutation còn lại (dòng quiet dưới của `to_s`) tương đương về ngữ nghĩa.
+- README: bảng Ruby → Rust, ví dụ (doctest), ví dụ Loco (đã compile thử với loco-rs 1.4.0), bảng Fidelity (test đếm lại từ fixture), bảng khác biệt.
+- `generate.rb` chạy các khối Ruby trong README và kiểm các chú thích `# =>`.
+
+- Bảng khác biệt trong README được viết lại theo kết quả probe gem thật. Probe phát hiện bản trước sai ở `module_size` (String raise TypeError, Float cho ra kích thước lẻ) và ở mode sai kiểu (NoMethodError, không phải ArgumentError).
+- `record_upstream.rb` in ra số lời gọi bị bỏ và lý do. Bỏ 30 lời gọi của rqrcode_core: 23 với level không hợp lệ, 7 với data sai kiểu. Bộ spec rqrcode không bị bỏ lời gọi nào. Ghi lại xong, JSON không đổi.
+- **Quyết định tôi tự đưa ra (bạn có thể đổi):**
+  - `to_s` với `light: ""` và `quiet_zone_size > 0` trả về các dòng quiet rỗng, vì Ruby raise ZeroDivisionError ở đây.
+  - Message `"Given size must be between 1 and 40"` là tự đặt, vì Ruby crash ở trường hợp này.
+
+### Còn lại cho 0.1 (cần bạn quyết)
+
+- Merge PR #1 vào `main`.
+- Gắn tag `ruby-fixtures-3.2.0`, xóa `fixtures/ruby/` và job fixtures-drift. Sau bước này không còn gì kiểm các khối Ruby trong README.
+- `cargo publish` bản 0.1.0. Không thể rút lại.
+- Mở issue lịch sự ở whomwah/rqrcode.

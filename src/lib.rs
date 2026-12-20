@@ -1,10 +1,12 @@
 #![doc = include_str!("../README.md")]
 
+mod export;
 mod qrcode;
 pub mod rqrcode_core;
 
+pub use export::{AnsiOptions, Color, SvgOptions, sym};
 pub use qrcode::QRCode;
-pub use rqrcode_core::{Data, Error, Level, Mode, QRCodeOptions, Result, Segment};
+pub use rqrcode_core::{Data, Error, Level, Mode, QRCodeOptions, Result, Segment, ToSOptions};
 
 /// The rqrcode gem version this crate is ported from and tested against.
 pub const RQRCODE_VERSION: &str = "3.2.0";
