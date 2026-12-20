@@ -8,6 +8,7 @@
 # so re-running must give byte-identical files (checked by CI).
 
 require "json"
+require "stringio"
 require "rqrcode"
 
 OUT_DIR = File.expand_path("../cases", __dir__)
@@ -306,6 +307,28 @@ def checked
   end
 end
 
+# README: every ```ruby block must run against the pinned gem, and each
+# `expr # => value` comment must hold. Fails generation otherwise.
+def check_readme
+  readme = File.read(File.expand_path("../../README.md", __dir__))
+  blocks = readme.scan(/^```ruby\n(.*?)^```$/m).map(&:first)
+  checks = 0
+  blocks.each_with_index do |code, i|
+    code = code.gsub(/^(\s*)(.+?)\s+# => (.+)$/) do
+      checks += 1
+      "#{$1}(__v = (#{$2})).inspect == #{$3.strip.inspect} or raise %(README ruby block #{i}: \#{__v.inspect} != #{$3.strip})"
+    end
+    out, $stdout = $stdout, StringIO.new # README examples may print
+    begin
+      Object.new.instance_eval(code, "README ruby block #{i}")
+    ensure
+      $stdout = out
+    end
+  end
+  puts "README: #{blocks.size} ruby blocks, #{checks} `# =>` checks passed"
+end
+
+check_readme
 write_fixture("core_grid", grid)
 write_fixture("core_fit", fit)
 write_fixture("core_random", random)

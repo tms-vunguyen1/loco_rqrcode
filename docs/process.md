@@ -31,3 +31,16 @@ Ghi lại trong lúc làm. Chỉ chứa những gì đã thực sự áp dụng 
 - Sau khi xanh lần đầu, **cố tình làm hỏng code (mutation)** để chắc test đỏ được.
 - Nếu một mutation không làm test đỏ, kiểm tra xem nó có tương đương về ngữ nghĩa không trước khi thêm ca test. Ví dụ: bỏ terminator 4 bit khi `độ dài + 4 == max` là tương đương, vì bước căn byte sau đó cũng đệm đúng 4 bit 0.
 - Báo cáo phủ là assert trong test, không chỉ in ra. Ở đây: đủ version × level, đủ 8 mask (đọc ngược từ format info).
+
+## 5. Tài liệu không lệch khỏi code
+
+- README là trang so sánh Ruby/Rust. Mọi khối ` ```rust ` chạy như doctest (`#![doc = include_str!("../README.md")]`).
+- Các ô Rust trong bảng so sánh được chép nguyên văn vào `tests/readme.rs`, nên phải compile và chạy được.
+- Số ca trong bảng Fidelity được test đếm lại từ fixture. Sửa fixture mà quên sửa README thì test đỏ.
+- Khối ` ```ruby ` được `generate.rb` chạy với gem đã khóa phiên bản. Mỗi chú thích `expr # => value` được so bằng `inspect`.
+- Ví dụ phụ thuộc framework (controller Loco) không chạy trong `cargo test` vì crate không phụ thuộc Loco. Ví dụ này được compile thử trong một project tạm với loco-rs 1.4.0, và README ghi rõ điều đó. Lần đầu viết theo trí nhớ thì sai hai chỗ: chuyển đổi lỗi, và `RenderBuilder` không có `content_type`.
+
+## 6. CI
+
+- Runner mới của GitHub chỉ có bản Ruby vá mới nhất của mỗi series. Muốn dùng một bản vá cụ thể đã khóa (3.2.1) thì phải chọn image cũ hơn (`ubuntu-24.04`).
+- fixtures-drift xanh trên Linux cho thấy fixture sinh trên macOS tái tạo được giống hệt trên Linux.
