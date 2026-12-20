@@ -1,0 +1,20 @@
+[package]
+name = "loco_rqrcode"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Unofficial Rust port of the rqrcode Ruby gem, with byte-identical output"
+license = "MIT"
+repository = "https://github.com/tms-vunguyen1/loco_rqrcode"
+keywords = ["qrcode", "qr", "rqrcode", "svg", "loco"]
+categories = ["encoding", "multimedia::images"]
+include = ["src/**", "README.md", "LICENSE"]
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1.0.157"
+
+# The fixture suite encodes ~2000 codes up to version 40; unoptimised it is slow.
+[profile.test]
+opt-level = 2

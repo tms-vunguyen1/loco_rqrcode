@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust:
+    name: rust (${{ matrix.toolchain }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        toolchain: [stable, "1.85"] # 1.85 = rust-version in Cargo.toml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+        if: matrix.toolchain == 'stable'
+      - run: cargo clippy --all-targets -- -D warnings
+        if: matrix.toolchain == 'stable'
+      - run: cargo test
+
+  # Fixtures must be exactly what the pinned gem produces: regenerate and diff.
+  fixtures-drift:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fixtures/ruby
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          working-directory: fixtures/ruby
+          bundler-cache: true
+      - run: bundle exec ruby generate.rb
+      # Fails on changed, new or deleted fixture files.
+      - run: test -z "$(git status --porcelain -- ../cases)" || (git status --porcelain -- ../cases; exit 1)

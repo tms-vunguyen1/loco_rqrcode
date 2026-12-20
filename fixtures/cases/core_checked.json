@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "generator": "fixtures/ruby/generate.rb",
+    "ruby": "3.2.1",
+    "rqrcode": "3.2.0",
+    "rqrcode_core": "2.1.0"
+  },
+  "cases": [
+    {
+      "id": "checked-0-0",
+      "input": {
+        "data": {
+          "hex": "68656c6c6f",
+          "text": "hello"
+        },
+        "options": {
+        }
+      },
+      "row": 0,
+      "col": 0,
+      "expected": true
+    },
+    {
+      "id": "checked-20-20",
+      "input": {
+        "data": {
+          "hex": "68656c6c6f",
+          "text": "hello"
+        },
+        "options": {
+        }
+      },
+      "row": 20,
+      "col": 20,
+      "expected": true
+    },
+    {
+      "id": "checked-21-0",
+      "input": {
+        "data": {
+          "hex": "68656c6c6f",
+          "text": "hello"
+        },
+        "options": {
+        }
+      },
+      "row": 21,
+      "col": 0,
+      "error": {
+        "kind": "RunTime",
+        "message": "Invalid row/column pair: 21, 0"
+      }
+    },
+    {
+      "id": "checked-0-21",
+      "input": {
+        "data": {
+          "hex": "68656c6c6f",
+          "text": "hello"
+        },
+        "options": {
+        }
+      },
+      "row": 0,
+      "col": 21,
+      "error": {
+        "kind": "RunTime",
+        "message": "Invalid row/column pair: 0, 21"
+      }
+    },
+    {
+      "id": "checked--1-0",
+      "input": {
+        "data": {
+          "hex": "68656c6c6f",
+          "text": "hello"
+        },
+        "options": {
+        }
+      },
+      "row": -1,
+      "col": 0,
+      "error": {
+        "kind": "RunTime",
+        "message": "Invalid row/column pair: -1, 0"
+      }
+    },
+    {
+      "id": "checked-0--1",
+      "input": {
+        "data": {
+          "hex": "68656c6c6f",
+          "text": "hello"
+        },
+        "options": {
+        }
+      },
+      "row": 0,
+      "col": -1,
+      "error": {
+        "kind": "RunTime",
+        "message": "Invalid row/column pair: 0, -1"
+      }
+    }
+  ]
+}

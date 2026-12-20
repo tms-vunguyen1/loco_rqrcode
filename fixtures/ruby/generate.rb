@@ -1,0 +1,224 @@
+# frozen_string_literal: true
+
+# Generates the fixtures in ../cases from the real rqrcode gem.
+# Run: cd fixtures/ruby && bundle exec ruby generate.rb
+#
+# Every case records the input exactly as the Rust tests will replay it and
+# the output (or error) the gem produced. Inputs are deterministic (fixed seed),
+# so re-running must give byte-identical files (checked by CI).
+
+require "json"
+require "rqrcode"
+
+OUT_DIR = File.expand_path("../cases", __dir__)
+LEVELS = %i[l m q h].freeze
+MODES = %i[number alphanumeric byte_8bit].freeze
+ALNUM = RQRCodeCore::ALPHANUMERIC
+
+def meta
+  {
+    "generator" => "fixtures/ruby/generate.rb",
+    "ruby" => RUBY_VERSION,
+    "rqrcode" => RQRCode::VERSION,
+    "rqrcode_core" => RQRCodeCore::VERSION
+  }
+end
+
+def write_fixture(name, cases)
+  path = File.join(OUT_DIR, "#{name}.json")
+  File.write(path, JSON.pretty_generate({"meta" => meta, "cases" => cases}) + "\n")
+  puts "#{path}: #{cases.size} cases"
+end
+
+# Data is stored as hex (authoritative, survives non-UTF-8 bytes) plus a
+# readable copy when the bytes are valid UTF-8.
+def encode_data(str)
+  h = {"hex" => str.unpack1("H*")}
+  utf8 = str.dup.force_encoding(Encoding::UTF_8)
+  h["text"] = utf8 if utf8.valid_encoding?
+  h
+end
+
+def encode_input(data, options)
+  input = if data.is_a?(Array)
+    {"segments" => data.map { |s| encode_data(s[:data]).merge("mode" => s[:mode].to_s) }}
+  else
+    {"data" => encode_data(data)}
+  end
+  opts = options.transform_keys(&:to_s).transform_values { |v| v.is_a?(Symbol) ? v.to_s : v }
+  input["options"] = opts
+  input
+end
+
+def run_case(id, data, options = {})
+  qr = RQRCode::QRCode.new(data, **options)
+  core = qr.qrcode
+  expected = {
+    "version" => core.version,
+    "module_count" => core.module_count,
+    "mode" => core.mode.to_s,
+    "multi_segment" => core.multi_segment?,
+    "error_correction_level" => core.error_correction_level.to_s,
+    "modules" => core.modules.map { |row| row.map { |m| m ? "1" : "0" }.join }
+  }
+  {"id" => id, "input" => encode_input(data, options), "expected" => expected}
+rescue RQRCodeCore::QRCodeArgumentError, RQRCodeCore::QRCodeRunTimeError => e
+  kind = e.is_a?(RQRCodeCore::QRCodeArgumentError) ? "Argument" : "RunTime"
+  {"id" => id, "input" => encode_input(data, options), "error" => {"kind" => kind, "message" => e.message}}
+end
+
+def sample_string(mode, length, rng)
+  case mode
+  when :number then Array.new(length) { rng.rand(10).to_s }.join
+  when :alphanumeric then Array.new(length) { ALNUM[rng.rand(ALNUM.size)] }.join
+  else Array.new(length) { (97 + rng.rand(26)).chr }.join # lowercase -> byte mode
+  end
+end
+
+# Largest data length whose estimated size still selects `version`
+# (mirrors QRCode#minimum_version: size_bits < QRMAXBITS).
+def capacity(mode, level, version)
+  max_bits = RQRCodeCore::QRMAXBITS[level][version - 1]
+  n = 0
+  n += 1 while RQRCodeCore::QRSegment.new(data: "a" * (n + 1), mode: mode).size(version) < max_bits
+  n
+end
+
+# Group 1: every version x level x mode at full capacity, plus overflow cases.
+def grid
+  rng = Random.new(1)
+  cases = []
+  (1..40).each do |v|
+    LEVELS.each do |level|
+      MODES.each do |mode|
+        n = capacity(mode, level, v)
+        full = sample_string(mode, n, rng)
+        over = full + sample_string(mode, 1, rng)
+        base = "v#{v}-#{level}-#{mode}"
+        cases << run_case("#{base}-full", full, level: level, mode: mode)
+        cases << run_case("#{base}-over-size", over, level: level, mode: mode, size: v)
+        cases << run_case("#{base}-over-max_size", over, level: level, mode: mode, max_size: v)
+      end
+    end
+  end
+  cases
+end
+
+# Group 1b: explicit size, data lengths from the estimated capacity up to the
+# first overflow, so the real end-of-data boundaries (terminator, padding,
+# "code length overflow") are all hit.
+def fit
+  rng = Random.new(3)
+  cases = []
+  [1, 2, 9, 10, 26, 27, 40].each do |v|
+    LEVELS.each do |level|
+      MODES.each do |mode|
+        n = capacity(mode, level, v)
+        data = sample_string(mode, n, rng)
+        loop do
+          c = run_case("fit-v#{v}-#{level}-#{mode}-#{data.bytesize}", data, level: level, mode: mode, size: v)
+          cases << c
+          break if c["error"]
+          data += sample_string(mode, 1, rng)
+        end
+      end
+    end
+  end
+  cases
+end
+
+# Group 2: seeded random strings of mixed kinds, auto mode.
+def random
+  rng = Random.new(2)
+  vietnamese = "Tiếng Việt có dấu: ăâđêôơư ẠẢÃÀÁ ỆỄỂ"
+  emoji = "😀🚀✨🇻🇳👍🏽"
+  kinds = %i[ascii digits alnum utf8 emoji binary]
+  Array.new(500) do |i|
+    kind = kinds[i % kinds.size]
+    len = (rng.rand < 0.85) ? rng.rand(0..120) : rng.rand(121..900)
+    data = case kind
+    when :ascii then Array.new(len) { (32 + rng.rand(95)).chr }.join
+    when :digits then sample_string(:number, len, rng)
+    when :alnum then sample_string(:alphanumeric, len, rng)
+    when :utf8 then Array.new(len) { vietnamese[rng.rand(vietnamese.size)] }.join
+    when :emoji then Array.new([len / 4, 1].max) { emoji[rng.rand(emoji.size)] }.join
+    when :binary then Array.new(len) { rng.rand(256).chr }.join.b
+    end
+    options = {}
+    options[:level] = LEVELS[rng.rand(4)] if rng.rand < 0.75
+    run_case("random-#{i}-#{kind}", data, options)
+  end
+end
+
+# Group 4: segments, explicit sizes, mode mismatches and other edges.
+def edge
+  [
+    run_case("empty", ""),
+    run_case("empty-byte", "", mode: :byte_8bit),
+    run_case("empty-alnum", "", mode: :alphanumeric),
+    run_case("default-hello", "hello world"),
+    run_case("readme-example", "https://kyan.com"),
+    run_case("level-string", "hello", level: "m"),
+    run_case("upper-auto-alnum", "HELLO WORLD"),
+    run_case("digits-forced-byte", "0123456789", mode: :byte_8bit),
+    run_case("digits-forced-alnum", "0123456789", mode: :alphanumeric),
+    run_case("alnum-forced-number", "ABC", mode: :number),
+    run_case("lower-forced-alnum", "abc", mode: :alphanumeric),
+    run_case("lower-forced-number", "abc", mode: :number),
+    run_case("size-explicit-small", "hi", size: 1),
+    run_case("size-explicit-large", "hi", size: 10, level: :l),
+    run_case("size-explicit-40", "hi", size: 40),
+    run_case("size-over-40", "hi", size: 41),
+    run_case("size-over-max_size", "hi", size: 5, max_size: 4),
+    run_case("max_size-small-ok", "hi", max_size: 1),
+    run_case("size-too-small", "hello world, this does not fit", size: 1),
+    run_case("segments-two", [{data: "foo", mode: :byte_8bit}, {data: "BAR1", mode: :alphanumeric}]),
+    run_case("segments-three", [{data: "12345", mode: :number}, {data: "ABC", mode: :alphanumeric}, {data: "xyz", mode: :byte_8bit}], level: :l),
+    run_case("segments-single", [{data: "hello", mode: :byte_8bit}]),
+    run_case("segments-size", [{data: "foo", mode: :byte_8bit}, {data: "1234", mode: :number}], size: 3, level: :q),
+    run_case("segments-bad-mode-data", [{data: "abc", mode: :number}]),
+    run_case("segments-utf8", [{data: "Việt", mode: :byte_8bit}, {data: "42", mode: :number}])
+  ]
+end
+
+# Upstream: every input used by the gem's own test suite (record_upstream.rb).
+def decode_data(hex)
+  s = [hex].pack("H*")
+  utf8 = s.dup.force_encoding(Encoding::UTF_8)
+  utf8.valid_encoding? ? utf8 : s
+end
+
+def upstream
+  inputs = JSON.parse(File.read(File.expand_path("upstream_inputs.json", __dir__)))
+  inputs.each_with_index.map do |input, i|
+    data = if input["segments"]
+      input["segments"].map { |s| {data: decode_data(s["hex"]), mode: s["mode"].to_sym} }
+    else
+      decode_data(input["hex"])
+    end
+    options = input["options"].to_h { |k, v| [k.to_sym, %w[level mode].include?(k) ? v.to_sym : v] }
+    run_case("upstream-#{i}", data, options)
+  end
+end
+
+# checked? out of range: the only checked? behaviour not covered by `modules`.
+def checked
+  core = RQRCode::QRCode.new("hello").qrcode
+  n = core.module_count
+  [[0, 0], [n - 1, n - 1], [n, 0], [0, n], [-1, 0], [0, -1]].map do |row, col|
+    c = {"id" => "checked-#{row}-#{col}", "input" => encode_input("hello", {}), "row" => row, "col" => col}
+    begin
+      c["expected"] = core.checked?(row, col)
+    rescue RQRCodeCore::QRCodeRunTimeError => e
+      c["error"] = {"kind" => "RunTime", "message" => e.message}
+    end
+    c
+  end
+end
+
+write_fixture("core_grid", grid)
+write_fixture("core_fit", fit)
+write_fixture("core_random", random)
+write_fixture("core_edge", edge)
+write_fixture("core_checked", checked)
+write_fixture("core_upstream", upstream)
