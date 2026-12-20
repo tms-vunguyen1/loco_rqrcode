@@ -140,6 +140,28 @@ pub fn routes() -> Routes {
 
 gem 自身のテストスイートの呼び出しはすべて再現しています。例外は Rust では書けない rqrcode_core の 30 件で、未知のレベル（`level: :a` など）が 23 件、文字列でもセグメント配列でもないデータが 7 件です（[Ruby との違い](#ruby-との違い)を参照）。rqrcode の spec からは 1 件も除外していません。
 
+## ベンチマーク
+
+両側で同じケース、同じ計測方法を使っています（約 100 ms のバッチを 15 回実行した中央値、2 回の実行の平均）。Intel Core i5-8257U (1.4 GHz)、macOS、YJIT なしの Ruby 3.2.1、Rust 1.98 のリリースビルド。レンダラーは 45 バイトの URL（バージョン 6、レベル H）を描画します。
+
+| ケース | Ruby (rqrcode) | Rust (loco_rqrcode) | 高速化 |
+|---|---|---|---|
+| `new("hello")` | 5.04 ms | 161 µs | 31× |
+| `new(URL)`, 45 bytes | 20.8 ms | 708 µs | 29× |
+| `new`, 1000 bytes, level L | 149 ms | 4.32 ms | 34× |
+| `to_s` | 267 µs | 25.3 µs | 11× |
+| `as_ansi` | 698 µs | 46.7 µs | 15× |
+| `as_html` | 531 µs | 4.65 µs | 114× |
+| `as_svg` (rect) | 1.13 ms | 260 µs | 4.3× |
+| `as_svg` (path) | 1.68 ms | 325 µs | 5.2× |
+
+出力を完全に一致させるため、Ruby のコードを 1 行ずつ移植しており、速度向上のための最適化はしていません。再現するには：
+
+```sh
+cargo bench --bench compare
+cd benches/ruby && bundle install && bundle exec ruby bench.rb
+```
+
 ## Ruby との違い
 
 以下の Ruby の挙動は、すべて gem を実行して確認しました。

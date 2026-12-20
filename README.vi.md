@@ -140,6 +140,28 @@ Test cũng sẽ fail nếu fixture thiếu bất kỳ tổ hợp nào trong 40 v
 
 Mọi lời gọi trong bộ test gốc của hai gem đều được chạy lại, trừ 30 lời gọi của rqrcode_core không viết được bằng Rust: 23 lời gọi có level không hợp lệ (`level: :a`...) và 7 lời gọi có data không phải chuỗi hay mảng segment (xem [Khác biệt so với Ruby](#khác-biệt-so-với-ruby)). Không bỏ lời gọi nào từ bộ spec của rqrcode.
 
+## Benchmark
+
+Hai bên dùng cùng các ca và cùng cách đo (trung vị của 15 batch, mỗi batch khoảng 100 ms), lấy trung bình hai lần chạy. Máy Intel Core i5-8257U (1.4 GHz), macOS, Ruby 3.2.1 không bật YJIT, Rust 1.98 bản release. Các renderer vẽ một URL 45 byte (version 6, level H).
+
+| Ca | Ruby (rqrcode) | Rust (loco_rqrcode) | Nhanh hơn |
+|---|---|---|---|
+| `new("hello")` | 5.04 ms | 161 µs | 31× |
+| `new(URL)`, 45 bytes | 20.8 ms | 708 µs | 29× |
+| `new`, 1000 bytes, level L | 149 ms | 4.32 ms | 34× |
+| `to_s` | 267 µs | 25.3 µs | 11× |
+| `as_ansi` | 698 µs | 46.7 µs | 15× |
+| `as_html` | 531 µs | 4.65 µs | 114× |
+| `as_svg` (rect) | 1.13 ms | 260 µs | 4.3× |
+| `as_svg` (path) | 1.68 ms | 325 µs | 5.2× |
+
+Bản port bám sát từng dòng code Ruby để output khớp tuyệt đối, nên chưa được tối ưu tốc độ. Chạy lại bằng:
+
+```sh
+cargo bench --bench compare
+cd benches/ruby && bundle install && bundle exec ruby bench.rb
+```
+
 ## Khác biệt so với Ruby
 
 Mọi hành vi Ruby dưới đây đều đã được kiểm bằng cách chạy gem thật.

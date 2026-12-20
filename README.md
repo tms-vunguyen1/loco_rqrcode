@@ -153,6 +153,32 @@ calls that cannot be written in Rust: 23 with an unknown level (`level: :a` ...)
 and 7 with data that is not a string or an array of segments (see
 [Differences](#differences-from-ruby)). No call from rqrcode's specs was left out.
 
+## Benchmark
+
+Same cases and same timing method on both sides (batches of ~100 ms, median of 15),
+averaged over two runs. Intel Core i5-8257U (1.4 GHz), macOS, Ruby 3.2.1 without
+YJIT, Rust 1.98 release build. The renderers render a 45-byte URL (version 6,
+level H).
+
+| Case | Ruby (rqrcode) | Rust (loco_rqrcode) | Speedup |
+|---|---|---|---|
+| `new("hello")` | 5.04 ms | 161 µs | 31× |
+| `new(URL)`, 45 bytes | 20.8 ms | 708 µs | 29× |
+| `new`, 1000 bytes, level L | 149 ms | 4.32 ms | 34× |
+| `to_s` | 267 µs | 25.3 µs | 11× |
+| `as_ansi` | 698 µs | 46.7 µs | 15× |
+| `as_html` | 531 µs | 4.65 µs | 114× |
+| `as_svg` (rect) | 1.13 ms | 260 µs | 4.3× |
+| `as_svg` (path) | 1.68 ms | 325 µs | 5.2× |
+
+The port follows the Ruby code line by line for exact output, so it is not tuned
+for speed. Reproduce with:
+
+```sh
+cargo bench --bench compare
+cd benches/ruby && bundle install && bundle exec ruby bench.rb
+```
+
 ## Differences from Ruby
 
 Each Ruby behaviour below was checked by running the gem.
