@@ -1,5 +1,6 @@
-//! Keeps README.md honest: every Rust cell of the "Ruby → Rust" table must
-//! compile and run, and the Fidelity table must match the fixture counts.
+//! Keeps the READMEs honest: every Rust cell of the "Ruby → Rust" table must
+//! compile and run, and every Fidelity table must match the fixture counts.
+//! (The Rust examples of all three READMEs run as doctests, see lib.rs.)
 
 mod common;
 
@@ -47,8 +48,7 @@ fn ruby_to_rust_table_rows_compile_and_run() -> Result<(), Error> {
 }
 
 #[test]
-fn fidelity_table_matches_fixture_counts() {
-    let readme = include_str!("../README.md");
+fn fidelity_tables_match_fixture_counts() {
     let count = |files: &[&str], method: Option<&str>| -> usize {
         files
             .iter()
@@ -56,50 +56,49 @@ fn fidelity_table_matches_fixture_counts() {
             .filter(|c| method.is_none_or(|m| c["method"] == m))
             .count()
     };
-    let core = count(
-        &[
-            "core_grid",
-            "core_fit",
-            "core_random",
-            "core_edge",
-            "core_upstream",
-        ],
-        None,
-    );
-    let rows = [
-        (format!("| {} (incl.", fmt(core)), core),
-        ("| `checked` | ".to_string(), count(&["core_checked"], None)),
-        (
-            "| `to_s` | ".into(),
-            count(&["render", "render_upstream"], Some("to_s")),
-        ),
-        (
-            "| `as_ansi` | ".into(),
-            count(&["render", "render_upstream"], Some("as_ansi")),
-        ),
-        (
-            "| `as_html` | ".into(),
-            count(&["render", "render_upstream"], Some("as_html")),
-        ),
-        (
-            "| `as_svg` (rect and path) | ".into(),
-            count(&["render", "render_upstream"], Some("as_svg")),
-        ),
+    let core = &[
+        "core_grid",
+        "core_fit",
+        "core_random",
+        "core_edge",
+        "core_upstream",
     ];
-    for (prefix, n) in rows {
-        let line = readme.lines().find(|l| {
-            l.contains(prefix.trim_start_matches("| ").trim_end_matches(" | "))
-                && l.ends_with("| 100% |")
-        });
-        let line = line.unwrap_or_else(|| panic!("README row for {prefix:?} missing"));
-        assert!(
-            line.contains(&format!("| {} ", fmt(n))) || line.contains(&format!("| {} (", fmt(n))),
-            "README says {line:?}, fixtures have {n}"
-        );
+    let render = &["render", "render_upstream"];
+    // First cell of each Fidelity row (same in every language) -> fixture count.
+    let rows = [
+        (
+            "`new`, `modules`, `version`, `mode`, errors",
+            count(core, None),
+        ),
+        ("`checked`", count(&["core_checked"], None)),
+        ("`to_s`", count(render, Some("to_s"))),
+        ("`as_ansi`", count(render, Some("as_ansi"))),
+        ("`as_html`", count(render, Some("as_html"))),
+        ("`as_svg` (rect and path)", count(render, Some("as_svg"))),
+    ];
+    let readmes = [
+        ("README.md", include_str!("../README.md")),
+        ("README.ja.md", include_str!("../README.ja.md")),
+        ("README.vi.md", include_str!("../README.vi.md")),
+    ];
+    for (name, readme) in readmes {
+        for (feature, n) in &rows {
+            let line = readme
+                .lines()
+                .find(|l| l.starts_with(&format!("| {feature} |")) && l.ends_with("| 100% |"))
+                .unwrap_or_else(|| panic!("{name}: Fidelity row for {feature} missing"));
+            let cases = line.split('|').nth(2).unwrap().trim();
+            assert!(
+                cases.starts_with(&fmt(*n))
+                    && !cases[fmt(*n).len()..]
+                        .starts_with(|c: char| c.is_ascii_digit() || c == ','),
+                "{name}: {feature} says {cases:?}, fixtures have {n}"
+            );
+        }
     }
 }
 
-/// 2335 -> "2,335", as written in the README.
+/// 2335 -> "2,335", as written in the READMEs.
 fn fmt(n: usize) -> String {
     let s = n.to_string();
     let mut out = String::new();

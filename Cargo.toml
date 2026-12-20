@@ -6,9 +6,12 @@ rust-version = "1.85"
 description = "Unofficial Rust port of the rqrcode Ruby gem, with byte-identical output"
 license = "MIT"
 repository = "https://github.com/tms-vunguyen1/loco_rqrcode"
+homepage = "https://github.com/tms-vunguyen1/loco_rqrcode"
+documentation = "https://docs.rs/loco_rqrcode"
+readme = "README.md"
 keywords = ["qrcode", "qr", "rqrcode", "svg", "loco"]
 categories = ["encoding", "multimedia::images"]
-include = ["src/**", "README.md", "LICENSE"]
+include = ["src/**", "README.md", "README.ja.md", "README.vi.md", "LICENSE"]
 
 [dependencies]
 
