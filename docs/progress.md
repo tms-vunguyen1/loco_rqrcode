@@ -58,9 +58,10 @@
   - `to_s` với `light: ""` và `quiet_zone_size > 0` trả về các dòng quiet rỗng, vì Ruby raise ZeroDivisionError ở đây.
   - Message `"Given size must be between 1 and 40"` là tự đặt, vì Ruby crash ở trường hợp này.
 
-### Còn lại cho 0.1 (cần bạn quyết)
+### Đóng 0.1
 
-- Merge PR #1 vào `main`.
-- Gắn tag `ruby-fixtures-3.2.0`, xóa `fixtures/ruby/` và job fixtures-drift. Sau bước này không còn gì kiểm các khối Ruby trong README.
-- `cargo publish` bản 0.1.0. Không thể rút lại.
-- Mở issue lịch sự ở whomwah/rqrcode.
+- PR #1 đã merge vào `main` (merge commit b48ed55, được bạn duyệt).
+- Đã gắn tag `ruby-fixtures-3.2.0` trên b48ed55 và push.
+- PR xóa phần Ruby: xóa `fixtures/ruby/` và job fixtures-drift. Cách khôi phục ghi ở `docs/process.md` mục 7.
+- `cargo publish 0.1.0`: bạn đã duyệt. Máy này chưa có token crates.io nên cần `cargo login` trước.
+- Issue ở whomwah/rqrcode: bạn chưa chọn, nên không làm.
