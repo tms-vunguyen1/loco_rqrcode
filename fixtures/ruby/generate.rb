@@ -201,6 +201,96 @@ def upstream
   end
 end
 
+# Group 3: renderers. Options are encoded so Rust can rebuild them exactly:
+# a colour is {"hex"=>...} (Ruby String) or {"named"=>...} (Ruby Symbol),
+# svg_attributes is an ordered list of [key, value] pairs.
+def encode_render_options(options)
+  options.to_h do |k, v|
+    v = case k
+    when :color, :fill then v.is_a?(Symbol) ? {"named" => v.to_s} : {"hex" => v}
+    when :svg_attributes then v.map { |ak, av| [ak.to_s, av.to_s] }
+    else v
+    end
+    [k.to_s, v]
+  end
+end
+
+def decode_render_options(options)
+  options.to_h do |k, v|
+    v = case k
+    when "color", "fill" then v["named"] ? v["named"].to_sym : v["hex"]
+    when "svg_attributes" then v.to_h
+    else v
+    end
+    [k.to_sym, v]
+  end
+end
+
+def render_case(id, data, qr_options, method, options)
+  qr = RQRCode::QRCode.new(data, **qr_options)
+  output = options.empty? ? qr.public_send(method) : qr.public_send(method, **options)
+  {"id" => id, "input" => encode_input(data, qr_options), "method" => method.to_s,
+   "options" => encode_render_options(options), "expected" => output}
+end
+
+RENDER_OPTIONS = {
+  to_s: [
+    {}, {dark: "#"}, {light: "."}, {dark: "q", light: "n"}, {dark: "██", light: "  "},
+    {quiet_zone_size: 1}, {quiet_zone_size: 4, light: "."}, {dark: "ab", light: "c", quiet_zone_size: 2},
+    {dark: "x", light: "", quiet_zone_size: 0}
+  ],
+  as_ansi: [
+    {}, {quiet_zone_size: 0}, {quiet_zone_size: 1}, {fill_character: "#"},
+    {fill_character: "m"}, {fill_character: "4"}, {fill_character: "[4"}, {fill_character: ""},
+    {light: "L", dark: "D"}, {light: "\e[107m", dark: "\e[30m", fill_character: "██", quiet_zone_size: 2}
+  ],
+  as_html: [{}],
+  as_svg: [
+    {}, {module_size: 1}, {module_size: 5}, {module_size: 0}, {offset: 10}, {offset_x: 7},
+    {offset_y: 9}, {offset: 10, offset_x: 3}, {offset: -4}, {fill: "fff"}, {fill: :white},
+    {color: "f00"}, {color: :red}, {shape_rendering: "geometricPrecision"}, {standalone: false},
+    {standalone: true}, {viewbox: true}, {viewbox: false}, {use_path: true}, {use_path: false},
+    {use_path: true, offset_x: 5, offset_y: 6, module_size: 3, color: :blue, fill: "eee"},
+    {svg_attributes: {id: "qr", class: "a b", "data-n" => 5}},
+    {viewbox: true, fill: "ccc", offset: 2, svg_attributes: {role: "img"}, standalone: false}
+  ]
+}.freeze
+
+def render
+  inputs = [["a", {}], ["ansi", {}], ["html", {}], ["test", {}], ["https://kyan.com", {}],
+    ["HELLO WORLD", {level: :l}], ["x" * 150, {level: :q}]]
+  cases = []
+  inputs.each_with_index do |(data, qr_options), i|
+    RENDER_OPTIONS.each do |method, list|
+      list.each_with_index do |options, j|
+        cases << render_case("render-#{i}-#{method}-#{j}", data, qr_options, method, options)
+      end
+    end
+  end
+  # Large and varied codes: the path tracer and to_s on every version size.
+  rng = Random.new(4)
+  [1, 5, 10, 20, 27, 40].each do |v|
+    data = sample_string(:byte_8bit, rng.rand(1..15), rng)
+    cases << render_case("render-v#{v}-to_s", data, {size: v, level: :l}, :to_s, {})
+    cases << render_case("render-v#{v}-path", data, {size: v, level: :l}, :as_svg, {use_path: true})
+  end
+  30.times do |i|
+    data = Array.new(rng.rand(1..60)) { (32 + rng.rand(95)).chr }.join
+    cases << render_case("render-random-#{i}-path", data, {}, :as_svg, {use_path: true, module_size: 1})
+  end
+  cases
+end
+
+# Upstream renders: every renderer call in rqrcode's own spec suite.
+def upstream_render
+  inputs = JSON.parse(File.read(File.expand_path("upstream_renders.json", __dir__)))
+  inputs.each_with_index.map do |input, i|
+    qr_options = input["options"].to_h { |k, v| [k.to_sym, %w[level mode].include?(k) ? v.to_sym : v] }
+    render_case("upstream-render-#{i}", decode_data(input["hex"]), qr_options,
+      input["method"].to_sym, decode_render_options(input["render_options"]))
+  end
+end
+
 # checked? out of range: the only checked? behaviour not covered by `modules`.
 def checked
   core = RQRCode::QRCode.new("hello").qrcode
@@ -222,3 +312,5 @@ write_fixture("core_random", random)
 write_fixture("core_edge", edge)
 write_fixture("core_checked", checked)
 write_fixture("core_upstream", upstream)
+write_fixture("render", render)
+write_fixture("render_upstream", upstream_render)
