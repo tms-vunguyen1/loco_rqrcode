@@ -18,6 +18,10 @@ Crate được làm cho người dùng [Loco](https://loco.rs), nhưng dùng đ�
 loco_rqrcode = "0.1"
 ```
 
+[![Demo: các renderer trên trình duyệt, và cùng mã băm SVG từ Ruby và Rust](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/demo.png)](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)
+
+▶ [Xem video demo 1 phút](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4): các renderer trên trình duyệt, QR in ra terminal, cùng một mã SHA-256 từ gem Ruby và từ Rust, và benchmark.
+
 ## Ruby → Rust
 
 | Ruby | Rust |
