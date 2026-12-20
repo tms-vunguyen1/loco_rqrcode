@@ -22,7 +22,7 @@ real gem.
 loco_rqrcode = "0.1"
 ```
 
-[![Demo: the renderers in the browser, then the same SVG hash from Ruby and Rust](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/demo.png)](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)
+https://github.com/user-attachments/assets/67645b38-ef0a-4983-9561-13cea46c30d2
 
 ▶ [Watch the 1-minute demo](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4): every renderer in the browser, a QR code in the
 terminal, the same SHA-256 from the Ruby gem and from Rust, and the benchmark.
