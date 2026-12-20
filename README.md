@@ -138,21 +138,29 @@ rqrcode_core 2.1.0), and the Rust output must be identical byte for byte.
 The tests also fail if any of the 40 versions × 4 levels or any of the 8 mask
 patterns is missing from the fixtures.
 
+From the gems' own test suites, every call was replayed except 30 rqrcode_core
+calls that cannot be written in Rust: 23 with an unknown level (`level: :a` ...)
+and 7 with data that is not a string or an array of segments (see
+[Differences](#differences-from-ruby)). No call from rqrcode's specs was left out.
+
 ## Differences from Ruby
+
+Each Ruby behaviour below was checked by running the gem.
 
 | Ruby | Rust | Why |
 |---|---|---|
 | `level: :m`, also `level: "m"` | `level: Level::M` | No symbols in Rust |
 | `color: :red` | `color: sym("red")` | No symbols in Rust |
 | `svg_attributes: {id: "qr"}` | `svg_attributes: [("id", "qr")]` | Ordered pairs instead of a hash |
-| `size: 0`, or `size: 41, max_size: 41`: crashes with `NoMethodError` | `Error::Argument("Given size must be between 1 and 40")` | Rust returns an error instead of crashing |
+| `qr.qrcode.mode` returns `:mode_number`, `:mode_alpha_numk`, `:mode_8bit_byte` | `qr.qrcode().mode()` returns `Mode::Number`, `Mode::Alphanumeric`, `Mode::Byte8bit` | Same enum as the `mode` option |
+| `size: 0`, or `size: 41, max_size: 41`: `NoMethodError` | `Error::Argument("Given size must be between 1 and 40")` (message not from the gem) | Rust returns an error instead of crashing |
 | `to_s(light: "", quiet_zone_size: 1)`: `ZeroDivisionError` | Quiet-zone rows are empty strings | Rust does not panic |
 | `checked?(-1, 0)`: `QRCodeRunTimeError` | Indices are `usize`, so negative values cannot be passed | Type system |
-| Invalid level, mode or data type: `QRCodeArgumentError` | Cannot be written (enums and types) | Type system |
-| Unknown `mode:` silently falls back to auto-detection | Leave `mode` out to auto-detect | `Mode` is an enum |
-| Segment data can be any bytes; `mode: nil` allowed | `Segment { data: &str, mode: Mode }` | Typed struct |
-| Error message for non-UTF-8 data in number/alphanumeric mode embeds raw bytes | Invalid bytes shown as U+FFFD | Rust strings are UTF-8 |
-| `offset`, `module_size` accept strings and floats (`.to_i`, interpolation) | Integers only | Typed options |
+| Unknown level (`level: :z`) or non-String/Array data: `QRCodeArgumentError`; non-symbol mode (`mode: 5`): `NoMethodError` | Cannot be written | Enums and types |
+| Unknown mode symbol or string (`mode: :foo`) silently falls back to auto-detection | Leave `mode` out to auto-detect | `Mode` is an enum |
+| Segment data can be any bytes; `{data: "123", mode: nil}` auto-detects | `Segment { data: &str, mode: Mode }` | Typed struct |
+| Error message for non-UTF-8 data in number/alphanumeric mode embeds the raw bytes | Invalid bytes shown as U+FFFD | Rust strings are UTF-8 |
+| `as_svg` `offset`/`offset_x`/`offset_y` go through `.to_i` (strings, floats truncated); `module_size: 1.5` gives `width="31.5"`, `module_size: "5"` raises `TypeError` | Integers only | Typed options |
 | `inspect`, deprecated `dark?` | Not ported | `inspect` prints object addresses |
 | `as_png` | Not yet (planned for 0.2, matched pixel by pixel) | |
 

@@ -52,6 +52,12 @@
 - README: bảng Ruby → Rust, ví dụ (doctest), ví dụ Loco (đã compile thử với loco-rs 1.4.0), bảng Fidelity (test đếm lại từ fixture), bảng khác biệt.
 - `generate.rb` chạy các khối Ruby trong README và kiểm các chú thích `# =>`.
 
+- Bảng khác biệt trong README được viết lại theo kết quả probe gem thật. Probe phát hiện bản trước sai ở `module_size` (String raise TypeError, Float cho ra kích thước lẻ) và ở mode sai kiểu (NoMethodError, không phải ArgumentError).
+- `record_upstream.rb` in ra số lời gọi bị bỏ và lý do. Bỏ 30 lời gọi của rqrcode_core: 23 với level không hợp lệ, 7 với data sai kiểu. Bộ spec rqrcode không bị bỏ lời gọi nào. Ghi lại xong, JSON không đổi.
+- **Quyết định tôi tự đưa ra (bạn có thể đổi):**
+  - `to_s` với `light: ""` và `quiet_zone_size > 0` trả về các dòng quiet rỗng, vì Ruby raise ZeroDivisionError ở đây.
+  - Message `"Given size must be between 1 and 40"` là tự đặt, vì Ruby crash ở trường hợp này.
+
 ### Còn lại cho 0.1 (cần bạn quyết)
 
 - Merge PR #1 vào `main`.

@@ -75,10 +75,15 @@ if ENV["RECORD_CHILD"]
   end
 
   recorded = []
+  dropped = Hash.new { |h, k| h[k] = [] } # reason => unique call descriptions
   if core_suite
     RQRCodeCore::QRCode.prepend(Module.new do
       define_method(:initialize) do |data, *args|
         opts = args.last.is_a?(Hash) ? args.last : {}
+        unless data_ok?(data) && qr_options_ok?(opts)
+          reason = data_ok?(data) ? "options not expressible" : "data not expressible (#{data.class})"
+          dropped[reason] << [data, opts].inspect[0, 120]
+        end
         if data_ok?(data) && qr_options_ok?(opts)
           d = data.is_a?(String) ? {"hex" => data.unpack1("H*")} :
             {"segments" => data.map { |s| {"hex" => s[:data].unpack1("H*"), "mode" => s[:mode].to_s} }}
@@ -92,12 +97,16 @@ if ENV["RECORD_CHILD"]
       define_method(:initialize) do |data, *args|
         opts = args.last.is_a?(Hash) ? args.last : {}
         @__recorded_input = [data, opts] if data.is_a?(String) && qr_options_ok?(opts)
+        dropped["QRCode.new not expressible"] << [data, opts].inspect[0, 120] unless @__recorded_input
         super(data, *args)
       end
 
       RENDER_KEYS.each_key do |method|
         define_method(method) do |*args, **kw|
           opts = args.last.is_a?(Hash) ? args.last.merge(kw) : kw
+          if @__recorded_input && !render_options_ok?(method, opts)
+            dropped["#{method} options not expressible"] << opts.inspect[0, 120]
+          end
           if @__recorded_input && render_options_ok?(method, opts)
             data, qr_opts = @__recorded_input
             recorded << {"hex" => data.unpack1("H*"), "options" => encode_qr_options(qr_opts),
@@ -109,7 +118,14 @@ if ENV["RECORD_CHILD"]
     end)
   end
 
-  at_exit { File.write(ENV["RECORD_OUT"], JSON.generate(recorded)) }
+  at_exit do
+    File.write(ENV["RECORD_OUT"], JSON.generate(recorded))
+    dropped.each do |reason, calls|
+      calls = calls.uniq
+      warn "dropped #{calls.size} unique: #{reason}"
+      calls.first(5).each { |c| warn "  #{c}" }
+    end
+  end
   if core_suite
     require "minitest/autorun"
     $LOAD_PATH.unshift(File.join(root, "test"))
