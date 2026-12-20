@@ -9,18 +9,275 @@
 
 [English](https://github.com/tms-vunguyen1/loco_rqrcode/blob/main/README.md) · [日本語](https://github.com/tms-vunguyen1/loco_rqrcode/blob/main/README.ja.md) · **Tiếng Việt**
 
-Bản port không chính thức sang Rust của gem Ruby [rqrcode](https://github.com/whomwah/rqrcode) (rqrcode 3.2.0 / rqrcode_core 2.1.0). Dự án không liên quan đến tác giả gốc.
+**loco_rqrcode** là thư viện tạo mã QR và xuất ra nhiều định dạng khác nhau. Đây là bản port không chính thức sang Rust của gem Ruby [rqrcode](https://github.com/whomwah/rqrcode) (rqrcode 3.2.0 / rqrcode_core 2.1.0), không liên quan đến tác giả gốc.
 
-Crate được làm cho người dùng [Loco](https://loco.rs), nhưng dùng được trong mọi project Rust. Đã quen rqrcode thì dùng crate này không cần học thêm: cùng tên method, cùng tên option, cùng giá trị mặc định, và **output trùng từng byte**. Điều này được kiểm chứng bằng fixture sinh từ chính gem thật.
+Đã quen rqrcode thì dùng crate này không cần học thêm: cùng tên method, cùng tên option, cùng giá trị mặc định, và **output trùng từng byte**. Điều này được kiểm chứng bằng fixture sinh từ chính gem thật. Crate được làm cho người dùng [Loco](https://loco.rs), nhưng dùng được trong mọi project Rust.
+
+[![Demo: các renderer trên trình duyệt, và cùng mã băm SVG từ Ruby và Rust](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/demo.png)](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)
+
+▶ [Xem video demo 1 phút](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4): các renderer trên trình duyệt, QR in ra terminal, cùng một mã SHA-256 từ gem Ruby và từ Rust, và benchmark.
+
+## Cài đặt
+
+Thêm vào `Cargo.toml` của ứng dụng:
 
 ```toml
 [dependencies]
 loco_rqrcode = "0.1"
 ```
 
-https://github.com/user-attachments/assets/67645b38-ef0a-4983-9561-13cea46c30d2
+hoặc chạy:
 
-▶ [Xem video demo 1 phút](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4): các renderer trên trình duyệt, QR in ra terminal, cùng một mã SHA-256 từ gem Ruby và từ Rust, và benchmark.
+```sh
+cargo add loco_rqrcode
+```
+
+## Cách dùng cơ bản
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qr = QRCode::new("https://kyan.com", kw! {})?;
+
+    println!("{}", qr.to_s(kw! {}));
+    // to_s(kw!{dark: "x", light: " "}) // defaults
+    Ok(())
+}
+```
+
+```text
+xxxxxxx xxxxxxx  xxx  xxxxxxx
+x     x  x  xxx   xx  x     x
+x xxx x xx x x     xx x xxx x
+x xxx x      xx xx xx x xxx x
+x xxx x x x       xxx x xxx x
+x     x  xxx x xx x x x     x
+...
+```
+
+Output này trùng từng ký tự với `puts qr.to_s` bên Ruby. Cách này nhanh gọn nhưng khó quét được, nên hãy dùng một trong các [renderer](#các-renderer) bên dưới.
+
+`kw!{...}` là cách viết keyword argument. Chỉ cần ghi các option muốn đổi, các option còn lại giữ giá trị mặc định của rqrcode. Gõ sai tên option sẽ báo lỗi compile. `kw!{}` nghĩa là "không có option nào".
+
+### Option nâng cao
+
+Đây là các option tạo mã QR của phần port `rqrcode_core` bên dưới. Nếu chỉ cần cấu trúc dữ liệu, dùng `qr.qrcode()` (hoặc dùng thẳng `loco_rqrcode::rqrcode_core::QRCode`).
+
+```text
+QRCode::new(data, kw!{...}) -> Result<QRCode, Error>
+
+  data - dữ liệu cần mã hóa: &str / String / &[u8] / Vec<u8>, hoặc các segment
+         (mảng, slice hoặc Vec gồm Segment { data, mode })
+
+  size - kích thước (usize) của mã QR, từ 1 đến 40
+         (mặc định là kích thước nhỏ nhất chứa vừa dữ liệu)
+
+  max_size - kích thước lớn nhất (usize) được phép tự chọn
+         (mặc định 40)
+
+  level - mức sửa lỗi:
+    * Level::L khôi phục được  7% mã
+    * Level::M khôi phục được 15% mã
+    * Level::Q khôi phục được 25% mã
+    * Level::H khôi phục được 30% mã (mặc định Level::H)
+
+  mode - mode của mã QR (mặc định là Number, Alphanumeric hoặc Byte8bit tùy dữ liệu
+         đầu vào; chỉ dùng khi data không phải segment):
+    * Mode::Number
+    * Mode::Alphanumeric
+    * Mode::Byte8bit
+```
+
+Ví dụ
+
+```rust
+use loco_rqrcode::{Level, Mode, QRCode, Segment, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let simple_qrcode = QRCode::new(
+        "https://kyan.com",
+        kw! {size: 2, level: Level::M, mode: Mode::Byte8bit},
+    )?;
+
+    let segment_qrcode = QRCode::new([Segment { data: "foo", mode: Mode::Byte8bit }], kw! {})?;
+
+    let multi_qrcode = QRCode::new(
+        [
+            Segment { data: "foo", mode: Mode::Byte8bit },
+            Segment { data: "BAR1", mode: Mode::Alphanumeric },
+        ],
+        kw! {},
+    )?;
+
+    // The data structure: modules, version, mode, error correction level
+    let core = multi_qrcode.qrcode();
+    println!("version {} with {} modules per side", core.version(), core.module_count());
+    println!("dark at (0, 0)? {}", core.checked(0, 0)?);
+    let _ = (simple_qrcode, segment_qrcode, core.modules());
+    Ok(())
+}
+```
+
+## Các renderer
+
+Thường bạn sẽ muốn xuất mã QR ra một định dạng cụ thể. Mỗi renderer có bộ option riêng, cùng tên và cùng giá trị mặc định như rqrcode.
+
+### `as_svg`
+
+Xuất ra một file SVG hoàn chỉnh dưới dạng `String`.
+
+```text
+Option:
+
+offset          - Khoảng đệm quanh mã QR, tính bằng pixel
+                  (mặc định 0)
+offset_x        - Khoảng đệm theo trục X, tính bằng pixel
+                  (mặc định bằng offset)
+offset_y        - Khoảng đệm theo trục Y, tính bằng pixel
+                  (mặc định bằng offset)
+fill            - Màu nền, ví dụ "ffffff", sym("white") hoặc sym("currentColor")
+                  (mặc định không có)
+color           - Màu module, ví dụ "000", sym("black") hoặc sym("currentColor")
+                  (mặc định "000")
+module_size     - Kích thước mỗi module, tính bằng pixel
+                  (mặc định 11)
+shape_rendering - Thuộc tính SVG: auto | optimizeSpeed | crispEdges | geometricPrecision
+                  (mặc định crispEdges)
+standalone      - Xuất file SVG đầy đủ, hay chỉ thẻ svg để nhúng vào SVG khác
+                  (mặc định true)
+use_path        - Vẽ bằng <path> thay cho <rect> để giảm mạnh dung lượng
+                  (mặc định false)
+viewbox         - Dùng svg.viewBox thay cho svg.width và svg.height để co giãn được
+                  bằng CSS
+                  (mặc định false)
+svg_attributes  - Các thuộc tính <svg> thêm vào, dạng danh sách cặp (khóa, giá trị) có
+                  thứ tự. Các thuộc tính sẵn có vẫn được giữ.
+                  (mặc định không có)
+```
+
+Màu dạng chuỗi được hiểu là mã hex và được thêm `#` phía trước. `sym("name")` (tương ứng `:name` bên Ruby) được giữ nguyên.
+
+Ví dụ
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qrcode = QRCode::new("http://github.com/", kw! {})?;
+
+    // NOTE: showing with default options specified explicitly
+    let svg = qrcode.as_svg(kw! {
+        color: "000",
+        shape_rendering: "crispEdges",
+        module_size: 11,
+        standalone: true,
+        use_path: true,
+    });
+    std::fs::write(std::env::temp_dir().join("github-qrcode.svg"), svg).unwrap();
+    Ok(())
+}
+```
+
+![Mã QR chứa URL github](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/github-qrcode.svg)
+
+### `as_html`
+
+Xuất ra một `<table>`, mỗi module là một `<td class="black">` hoặc `<td class="white">`. Bạn tự định dạng hai class này bằng CSS của mình. Renderer này không có option.
+
+Ví dụ
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qrcode = QRCode::new("http://github.com/", kw! {})?;
+    let html = qrcode.as_html();
+    assert!(html.starts_with(r#"<table><tr><td class="black"></td>"#));
+    Ok(())
+}
+```
+
+### `as_ansi`
+
+Xuất ra chuỗi có mã màu ANSI để in ra terminal.
+
+```text
+Option:
+
+light           - Mã ANSI cho module sáng
+                  (mặc định "\x1b[47m")
+dark            - Mã ANSI cho module tối
+                  (mặc định "\x1b[40m")
+fill_character  - Ký tự được in ra
+                  (mặc định "  ")
+quiet_zone_size - Khoảng đệm quanh mã
+                  (mặc định 4)
+```
+
+Ví dụ
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qrcode = QRCode::new("http://github.com/", kw! {})?;
+
+    // NOTE: showing with default options specified explicitly
+    let ansi = qrcode.as_ansi(kw! {
+        light: "\x1b[47m",
+        dark: "\x1b[40m",
+        fill_character: "  ",
+        quiet_zone_size: 4,
+    });
+    print!("{ansi}");
+    Ok(())
+}
+```
+
+### `to_s`
+
+Văn bản thuần, mỗi module là một ký tự, như trong [ví dụ cơ bản](#cách-dùng-cơ-bản).
+
+```text
+Option:
+
+dark            - Chuỗi cho module tối
+                  (mặc định "x")
+light           - Chuỗi cho module sáng
+                  (mặc định " ")
+quiet_zone_size - Khoảng đệm quanh mã, tính bằng số module
+                  (mặc định 0)
+```
+
+### `as_png`
+
+Chưa có. Dự kiến ở bản 0.2, khớp từng pixel với gem.
+
+## Xử lý lỗi
+
+Ở những chỗ rqrcode raise exception, loco_rqrcode trả về `Err` với đúng message đó. Hai variant tương ứng với hai class lỗi của gem.
+
+```rust
+use loco_rqrcode::{Error, Mode, QRCode, kw};
+
+fn main() {
+    match QRCode::new("abc", kw! {mode: Mode::Number}) {
+        Err(Error::Argument(message)) => assert_eq!(message, "Not a numeric string `abc`"),
+        Err(Error::RunTime(message)) => panic!("unexpected: {message}"),
+        Ok(_) => panic!("expected an error"),
+    }
+
+    let too_long = "x".repeat(40);
+    let err = QRCode::new(too_long.as_str(), kw! {size: 1}).err().unwrap();
+    assert_eq!(err.to_string(), "code length overflow. (332>72). (Try a larger size!)");
+}
+```
+
+| Ruby | Rust |
+|---|---|
+| `RQRCodeCore::QRCodeArgumentError` | `Error::Argument(message)` |
+| `RQRCodeCore::QRCodeRunTimeError` | `Error::RunTime(message)` |
 
 ## Ruby → Rust
 
@@ -41,74 +298,7 @@ https://github.com/user-attachments/assets/67645b38-ef0a-4983-9561-13cea46c30d2
 | `rescue RQRCodeCore::QRCodeArgumentError => e` | `Err(Error::Argument(message))` |
 | `rescue RQRCodeCore::QRCodeRunTimeError => e` | `Err(Error::RunTime(message))` |
 
-`kw!{...}` là cách viết keyword argument. Chỉ cần ghi các option muốn đổi, các option còn lại giữ giá trị mặc định của rqrcode. Gõ sai tên option sẽ báo lỗi compile. `kw!{}` nghĩa là "không có option nào".
-
-## Ví dụ
-
-Mọi ví dụ Rust dưới đây đều được `cargo test` compile và chạy.
-
-**Ruby**
-
-```ruby
-require "rqrcode"
-
-qr = RQRCode::QRCode.new("https://kyan.com")
-puts qr.to_s(dark: "#", light: " ")
-svg = qr.as_svg(color: "000", shape_rendering: "crispEdges", module_size: 6, standalone: true, use_path: true)
-```
-
-**Rust**
-
-```rust
-use loco_rqrcode::{QRCode, kw};
-
-fn main() -> Result<(), loco_rqrcode::Error> {
-    let qr = QRCode::new("https://kyan.com", kw! {})?;
-    println!("{}", qr.to_s(kw! {dark: "#", light: " "}));
-    let svg = qr.as_svg(kw! {
-        color: "000",
-        shape_rendering: "crispEdges",
-        module_size: 6,
-        standalone: true,
-        use_path: true,
-    });
-    assert!(svg.starts_with("<?xml"));
-    Ok(())
-}
-```
-
-**Ruby**
-
-```ruby
-require "rqrcode"
-
-qr = RQRCode::QRCode.new("HELLO WORLD", level: :l, mode: :alphanumeric)
-qr.qrcode.version            # => 1
-qr.qrcode.checked?(0, 0)     # => true
-begin
-  RQRCode::QRCode.new("abc", mode: :number)
-rescue RQRCodeCore::QRCodeArgumentError => e
-  e.message                  # => "Not a numeric string `abc`"
-end
-```
-
-**Rust**
-
-```rust
-use loco_rqrcode::{Error, Level, Mode, QRCode, kw};
-
-fn main() -> Result<(), Error> {
-    let qr = QRCode::new("HELLO WORLD", kw! {level: Level::L, mode: Mode::Alphanumeric})?;
-    assert_eq!(qr.qrcode().version(), 1);
-    assert!(qr.qrcode().checked(0, 0)?);
-
-    let err = QRCode::new("abc", kw! {mode: Mode::Number}).err();
-    assert_eq!(err, Some(Error::Argument("Not a numeric string `abc`".into())));
-    Ok(())
-}
-```
-
-### Dùng trong controller Loco
+## Dùng trong Loco
 
 ```rust,ignore
 use loco_rqrcode::{QRCode, kw};
@@ -186,6 +376,10 @@ Mọi hành vi Ruby dưới đây đều đã được kiểm bằng cách chạ
 | `offset`/`offset_x`/`offset_y` của `as_svg` đi qua `.to_i` (chuỗi, số thực bị cắt phần lẻ); `module_size: 1.5` cho ra `width="31.5"`, `module_size: "5"` raise `TypeError` | Chỉ nhận số nguyên | Option có kiểu |
 | `inspect`, `dark?` (đã deprecated) | Không port | `inspect` in ra địa chỉ object |
 | `as_png` | Chưa có (dự kiến ở 0.2, khớp từng pixel) | |
+
+## Tài liệu API
+
+[https://docs.rs/loco_rqrcode](https://docs.rs/loco_rqrcode)
 
 ## Giấy phép
 

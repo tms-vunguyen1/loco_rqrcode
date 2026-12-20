@@ -9,18 +9,274 @@
 
 [English](https://github.com/tms-vunguyen1/loco_rqrcode/blob/main/README.md) · **日本語** · [Tiếng Việt](https://github.com/tms-vunguyen1/loco_rqrcode/blob/main/README.vi.md)
 
-Ruby gem [rqrcode](https://github.com/whomwah/rqrcode)（rqrcode 3.2.0 / rqrcode_core 2.1.0）の非公式 Rust 移植版です。原作者とは関係ありません。
+**loco_rqrcode** は、QR コードを生成してさまざまな形式に描画するライブラリです。Ruby gem [rqrcode](https://github.com/whomwah/rqrcode)（rqrcode 3.2.0 / rqrcode_core 2.1.0）の非公式 Rust 移植版で、原作者とは関係ありません。
 
-[Loco](https://loco.rs) ユーザー向けに作りましたが、どの Rust プロジェクトでも使えます。rqrcode を知っていれば、この crate もすぐに使えます。メソッド名、オプション名、デフォルト値が同じで、**出力もバイト単位で同一**です。これは本物の gem から生成したフィクスチャで検証しています。
+rqrcode を知っていれば、この crate もすぐに使えます。メソッド名、オプション名、デフォルト値が同じで、**出力もバイト単位で同一**です。これは本物の gem から生成したフィクスチャで検証しています。[Loco](https://loco.rs) ユーザー向けに作りましたが、どの Rust プロジェクトでも使えます。
+
+[![デモ：ブラウザでの各レンダラーと、Ruby と Rust で同じ SVG ハッシュ](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/demo.png)](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)
+
+▶ [1 分のデモ動画を見る](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)：ブラウザでの各レンダラー、ターミナルに出力した QR コード、Ruby gem と Rust で同じ SHA-256、そしてベンチマーク。
+
+## インストール
+
+アプリケーションの `Cargo.toml` に追加します：
 
 ```toml
 [dependencies]
 loco_rqrcode = "0.1"
 ```
 
-https://github.com/user-attachments/assets/67645b38-ef0a-4983-9561-13cea46c30d2
+または次を実行します：
 
-▶ [1 分のデモ動画を見る](https://github.com/tms-vunguyen1/loco_rqrcode/releases/download/v0.1.0/loco_rqrcode-demo.mp4)：ブラウザでの各レンダラー、ターミナルに出力した QR コード、Ruby gem と Rust で同じ SHA-256、そしてベンチマーク。
+```sh
+cargo add loco_rqrcode
+```
+
+## 基本的な使い方
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qr = QRCode::new("https://kyan.com", kw! {})?;
+
+    println!("{}", qr.to_s(kw! {}));
+    // to_s(kw!{dark: "x", light: " "}) // defaults
+    Ok(())
+}
+```
+
+```text
+xxxxxxx xxxxxxx  xxx  xxxxxxx
+x     x  x  xxx   xx  x     x
+x xxx x xx x x     xx x xxx x
+x xxx x      xx xx xx x xxx x
+x xxx x x x       xxx x xxx x
+x     x  xxx x xx x x x     x
+...
+```
+
+これは Ruby の `puts qr.to_s` と 1 文字ずつ同じ出力です。手軽ですが読み取りには向かないので、下の[レンダラー](#レンダラー)のどれかを使ってください。
+
+`kw!{...}` はキーワード引数の書き方です。変更したいオプションだけを書けば、残りは rqrcode のデフォルト値になります。オプション名を打ち間違えるとコンパイルエラーになります。`kw!{}` は「オプションなし」です。
+
+### 詳細オプション
+
+内部の `rqrcode_core` 移植部分が提供する QR コード生成オプションです。データ構造だけが必要なら `qr.qrcode()`（または `loco_rqrcode::rqrcode_core::QRCode`）を使ってください。
+
+```text
+QRCode::new(data, kw!{...}) -> Result<QRCode, Error>
+
+  data - エンコードするデータ：&str / String / &[u8] / Vec<u8>、またはセグメント
+         （Segment { data, mode } の配列、スライス、Vec）
+
+  size - QR コードのサイズ（usize）、1..=40
+         （デフォルトはデータが収まる最小サイズ）
+
+  max_size - 自動で選ぶ最大サイズ（usize）
+         （デフォルト 40）
+
+  level - 誤り訂正レベル：
+    * Level::L  7% まで復元可能
+    * Level::M 15% まで復元可能
+    * Level::Q 25% まで復元可能
+    * Level::H 30% まで復元可能（デフォルト Level::H）
+
+  mode - QR コードのモード（デフォルトは入力データに応じて Number、Alphanumeric、
+         Byte8bit のいずれか。data がセグメントでない場合のみ使われる）：
+    * Mode::Number
+    * Mode::Alphanumeric
+    * Mode::Byte8bit
+```
+
+例
+
+```rust
+use loco_rqrcode::{Level, Mode, QRCode, Segment, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let simple_qrcode = QRCode::new(
+        "https://kyan.com",
+        kw! {size: 2, level: Level::M, mode: Mode::Byte8bit},
+    )?;
+
+    let segment_qrcode = QRCode::new([Segment { data: "foo", mode: Mode::Byte8bit }], kw! {})?;
+
+    let multi_qrcode = QRCode::new(
+        [
+            Segment { data: "foo", mode: Mode::Byte8bit },
+            Segment { data: "BAR1", mode: Mode::Alphanumeric },
+        ],
+        kw! {},
+    )?;
+
+    // The data structure: modules, version, mode, error correction level
+    let core = multi_qrcode.qrcode();
+    println!("version {} with {} modules per side", core.version(), core.module_count());
+    println!("dark at (0, 0)? {}", core.checked(0, 0)?);
+    let _ = (simple_qrcode, segment_qrcode, core.modules());
+    Ok(())
+}
+```
+
+## レンダラー
+
+QR コードは特定の形式で出力したいことが多いはずです。各レンダラーには rqrcode と同じ名前、同じデフォルト値のオプションがあります。
+
+### `as_svg`
+
+単体で完結した SVG を `String` として出力します。
+
+```text
+オプション：
+
+offset          - QR コードの周囲の余白（ピクセル）
+                  （デフォルト 0）
+offset_x        - X 方向の余白（ピクセル）
+                  （デフォルト offset）
+offset_y        - Y 方向の余白（ピクセル）
+                  （デフォルト offset）
+fill            - 背景色。例："ffffff"、sym("white")、sym("currentColor")
+                  （デフォルトなし）
+color           - 前景色。例："000"、sym("black")、sym("currentColor")
+                  （デフォルト "000"）
+module_size     - 1 モジュールのピクセルサイズ
+                  （デフォルト 11）
+shape_rendering - SVG 属性：auto | optimizeSpeed | crispEdges | geometricPrecision
+                  （デフォルト crispEdges）
+standalone      - 完全な SVG ファイルにするか、他の SVG に埋め込む svg だけにするか
+                  （デフォルト true）
+use_path        - <rect> の代わりに <path> で描画し、サイズを大きく削減する
+                  （デフォルト false）
+viewbox         - svg.width と svg.height の代わりに svg.viewBox を使い、CSS で
+                  拡大縮小できるようにする
+                  （デフォルト false）
+svg_attributes  - 追加する <svg> 属性。順序付きの (キー, 値) ペア。既存の属性は残る
+                  （デフォルトなし）
+```
+
+文字列の色は 16 進カラーとして扱われ `#` が付きます。`sym("name")`（Ruby の `:name`）はそのまま使われます。
+
+例
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qrcode = QRCode::new("http://github.com/", kw! {})?;
+
+    // NOTE: showing with default options specified explicitly
+    let svg = qrcode.as_svg(kw! {
+        color: "000",
+        shape_rendering: "crispEdges",
+        module_size: 11,
+        standalone: true,
+        use_path: true,
+    });
+    std::fs::write(std::env::temp_dir().join("github-qrcode.svg"), svg).unwrap();
+    Ok(())
+}
+```
+
+![github の URL の QR コード](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/github-qrcode.svg)
+
+### `as_html`
+
+モジュールごとに `<td class="black">` または `<td class="white">` を持つ `<table>` を出力します。2 つのクラスのスタイルは自分の CSS で指定してください。オプションはありません。
+
+例
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qrcode = QRCode::new("http://github.com/", kw! {})?;
+    let html = qrcode.as_html();
+    assert!(html.starts_with(r#"<table><tr><td class="black"></td>"#));
+    Ok(())
+}
+```
+
+### `as_ansi`
+
+ターミナルに表示するための、ANSI カラーコード付きの文字列を出力します。
+
+```text
+オプション：
+
+light           - 明るいモジュールの ANSI コード
+                  （デフォルト "\x1b[47m"）
+dark            - 暗いモジュールの ANSI コード
+                  （デフォルト "\x1b[40m"）
+fill_character  - 書き出す文字
+                  （デフォルト "  "）
+quiet_zone_size - 周囲の余白
+                  （デフォルト 4）
+```
+
+例
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qrcode = QRCode::new("http://github.com/", kw! {})?;
+
+    // NOTE: showing with default options specified explicitly
+    let ansi = qrcode.as_ansi(kw! {
+        light: "\x1b[47m",
+        dark: "\x1b[40m",
+        fill_character: "  ",
+        quiet_zone_size: 4,
+    });
+    print!("{ansi}");
+    Ok(())
+}
+```
+
+### `to_s`
+
+[基本的な使い方](#基本的な使い方)のように、モジュールごとに 1 文字のプレーンテキストです。
+
+```text
+オプション：
+
+dark            - 暗いモジュールの文字列
+                  （デフォルト "x"）
+light           - 明るいモジュールの文字列
+                  （デフォルト " "）
+quiet_zone_size - 周囲の余白（モジュール数）
+                  （デフォルト 0）
+```
+
+### `as_png`
+
+まだ対応していません。0.2 で予定しており、gem とピクセル単位で一致させます。
+
+## エラー
+
+rqrcode が例外を投げる場面では、loco_rqrcode は同じメッセージの `Err` を返します。2 つのバリアントは gem の 2 つの例外クラスに対応します。
+
+```rust
+use loco_rqrcode::{Error, Mode, QRCode, kw};
+
+fn main() {
+    match QRCode::new("abc", kw! {mode: Mode::Number}) {
+        Err(Error::Argument(message)) => assert_eq!(message, "Not a numeric string `abc`"),
+        Err(Error::RunTime(message)) => panic!("unexpected: {message}"),
+        Ok(_) => panic!("expected an error"),
+    }
+
+    let too_long = "x".repeat(40);
+    let err = QRCode::new(too_long.as_str(), kw! {size: 1}).err().unwrap();
+    assert_eq!(err.to_string(), "code length overflow. (332>72). (Try a larger size!)");
+}
+```
+
+| Ruby | Rust |
+|---|---|
+| `RQRCodeCore::QRCodeArgumentError` | `Error::Argument(message)` |
+| `RQRCodeCore::QRCodeRunTimeError` | `Error::RunTime(message)` |
 
 ## Ruby → Rust
 
@@ -41,74 +297,7 @@ https://github.com/user-attachments/assets/67645b38-ef0a-4983-9561-13cea46c30d2
 | `rescue RQRCodeCore::QRCodeArgumentError => e` | `Err(Error::Argument(message))` |
 | `rescue RQRCodeCore::QRCodeRunTimeError => e` | `Err(Error::RunTime(message))` |
 
-`kw!{...}` はキーワード引数の書き方です。変更したいオプションだけを書けば、残りは rqrcode のデフォルト値になります。オプション名を打ち間違えるとコンパイルエラーになります。`kw!{}` は「オプションなし」です。
-
-## 使用例
-
-以下の Rust の例はすべて `cargo test` でコンパイルされ、実行されます。
-
-**Ruby**
-
-```ruby
-require "rqrcode"
-
-qr = RQRCode::QRCode.new("https://kyan.com")
-puts qr.to_s(dark: "#", light: " ")
-svg = qr.as_svg(color: "000", shape_rendering: "crispEdges", module_size: 6, standalone: true, use_path: true)
-```
-
-**Rust**
-
-```rust
-use loco_rqrcode::{QRCode, kw};
-
-fn main() -> Result<(), loco_rqrcode::Error> {
-    let qr = QRCode::new("https://kyan.com", kw! {})?;
-    println!("{}", qr.to_s(kw! {dark: "#", light: " "}));
-    let svg = qr.as_svg(kw! {
-        color: "000",
-        shape_rendering: "crispEdges",
-        module_size: 6,
-        standalone: true,
-        use_path: true,
-    });
-    assert!(svg.starts_with("<?xml"));
-    Ok(())
-}
-```
-
-**Ruby**
-
-```ruby
-require "rqrcode"
-
-qr = RQRCode::QRCode.new("HELLO WORLD", level: :l, mode: :alphanumeric)
-qr.qrcode.version            # => 1
-qr.qrcode.checked?(0, 0)     # => true
-begin
-  RQRCode::QRCode.new("abc", mode: :number)
-rescue RQRCodeCore::QRCodeArgumentError => e
-  e.message                  # => "Not a numeric string `abc`"
-end
-```
-
-**Rust**
-
-```rust
-use loco_rqrcode::{Error, Level, Mode, QRCode, kw};
-
-fn main() -> Result<(), Error> {
-    let qr = QRCode::new("HELLO WORLD", kw! {level: Level::L, mode: Mode::Alphanumeric})?;
-    assert_eq!(qr.qrcode().version(), 1);
-    assert!(qr.qrcode().checked(0, 0)?);
-
-    let err = QRCode::new("abc", kw! {mode: Mode::Number}).err();
-    assert_eq!(err, Some(Error::Argument("Not a numeric string `abc`".into())));
-    Ok(())
-}
-```
-
-### Loco のコントローラーで使う
+## Loco で使う
 
 ```rust,ignore
 use loco_rqrcode::{QRCode, kw};
@@ -186,6 +375,10 @@ cd benches/ruby && bundle install && bundle exec ruby bench.rb
 | `as_svg` の `offset`/`offset_x`/`offset_y` は `.to_i` を通る（文字列や小数は切り捨て）、`module_size: 1.5` は `width="31.5"` になり、`module_size: "5"` は `TypeError` | 整数のみ | 型付きオプション |
 | `inspect`、非推奨の `dark?` | 移植していない | `inspect` はオブジェクトのアドレスを出力する |
 | `as_png` | 未対応（0.2 で予定、ピクセル単位で一致させる） | |
+
+## API ドキュメント
+
+[https://docs.rs/loco_rqrcode](https://docs.rs/loco_rqrcode)
 
 ## ライセンス
 
