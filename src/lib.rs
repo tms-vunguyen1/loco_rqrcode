@@ -1,6 +1,14 @@
 #![doc = include_str!("../README.md")]
 
 mod export;
+
+// The translated READMEs carry the same examples; run them as doctests too.
+#[cfg(doctest)]
+#[doc = include_str!("../README.ja.md")]
+struct ReadmeJa;
+#[cfg(doctest)]
+#[doc = include_str!("../README.vi.md")]
+struct ReadmeVi;
 mod qrcode;
 pub mod rqrcode_core;
 
