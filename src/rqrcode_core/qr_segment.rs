@@ -1,5 +1,5 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_segment.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use super::qr_8bit_byte::QR8bitByte;
 use super::qr_alphanumeric::QRAlphanumeric;
@@ -31,7 +31,6 @@ impl Writer {
 }
 
 impl QRSegment {
-    // ruby: QRSegment#initialize. `None` mode means auto-detect.
     pub(crate) fn new(data: &[u8], mode: Option<QRMode>) -> Self {
         let mode = mode.unwrap_or(if QRNumeric::valid_data(data) {
             QRMode::Number
@@ -54,7 +53,6 @@ impl QRSegment {
         get_length_in_bits(self.mode, version)
     }
 
-    // ruby: QRSegment#content_size (data_length is the byte size)
     fn content_size(&self) -> usize {
         let data_length = self.data.len();
         let (chunk_size, bit_length, extra) = match self.mode {

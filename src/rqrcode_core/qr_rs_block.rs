@@ -1,5 +1,5 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_rs_block.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use super::qr_code::{Error, Result};
 
@@ -213,7 +213,6 @@ pub(crate) const RS_BLOCK_TABLE: [&[usize]; 160] = [
 ];
 
 impl QRRSBlock {
-    // ruby: QRRSBlock.get_rs_blocks
     pub(crate) fn get_rs_blocks(version: usize, error_correct_level: u8) -> Result<Vec<QRRSBlock>> {
         let rs_block = Self::get_rs_block_table(version, error_correct_level).ok_or_else(|| {
             Error::RunTime(format!(
@@ -236,7 +235,6 @@ impl QRRSBlock {
         Ok(list)
     }
 
-    // ruby: QRRSBlock.get_rs_block_table (QRERRORCORRECTLEVEL l=1, m=0, q=3, h=2)
     fn get_rs_block_table(version: usize, error_correct_level: u8) -> Option<&'static [usize]> {
         let row = match error_correct_level {
             1 => 0,

@@ -22,7 +22,7 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 
-This crate is a port of the rqrcode and rqrcode_core Ruby gems, distributed
+Parts of this crate are derived from rqrcode and rqrcode_core, distributed
 under the following license:
 
 The MIT License (MIT)
@@ -49,7 +49,7 @@ THE SOFTWARE.
 
 ---------------------------------------------------------------------------
 
-src/export/png.rs also ports parts of the chunky_png Ruby gem (colour parsing,
+Parts of src/export/png.rs are derived from chunky_png (colour parsing,
 the canvas and its nearest-neighbour resize), distributed under the following
 license:
 

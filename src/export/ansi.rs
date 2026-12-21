@@ -1,5 +1,5 @@
-// Ported from rqrcode 3.2.0, lib/rqrcode/export/ansi.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use crate::QRCode;
 
@@ -32,7 +32,8 @@ impl AnsiOptions {
 }
 
 impl QRCode {
-    /// Ruby: `as_ansi(light: "\033[47m", dark: "\033[40m", fill_character: "  ", quiet_zone_size: 4)`.
+    /// Text with ANSI colours for a terminal. Defaults: `light` `"\x1b[47m"`,
+    /// `dark` `"\x1b[40m"`, `fill_character` `"  "`, `quiet_zone_size` 4.
     pub fn as_ansi(&self, options: impl FnOnce(AnsiOptions) -> AnsiOptions) -> String {
         let options = options(AnsiOptions::default());
         let light = options.light.as_deref().unwrap_or("\x1b[47m");
@@ -71,8 +72,8 @@ impl QRCode {
             output.push(row);
         }
 
-        // ruby: output.first.scan(fill_character).length. It counts every
-        // non-overlapping match in the whole row, escape codes included.
+        // Width of a quiet row: every non-overlapping match of fill_character
+        // in the first row, escape codes included.
         let width = output[0].matches(fill_character).count();
 
         let quiet_row = format!("{light}{}{normal}", fill_character.repeat(width));

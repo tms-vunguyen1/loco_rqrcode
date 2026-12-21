@@ -1,5 +1,5 @@
-// Ported from rqrcode 3.2.0, lib/rqrcode/export/html.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use crate::QRCode;
 
@@ -11,7 +11,7 @@ const TD_BLACK: &str = r#"<td class="black"></td>"#;
 const TD_WHITE: &str = r#"<td class="white"></td>"#;
 
 impl QRCode {
-    /// Ruby: `as_html`.
+    /// An HTML `<table>`, one `<td class="black">` or `<td class="white">` per module.
     pub fn as_html(&self) -> String {
         let modules = self.qrcode().modules();
         let n = modules.len();

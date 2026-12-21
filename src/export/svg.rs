@@ -1,19 +1,19 @@
-// Ported from rqrcode 3.2.0, lib/rqrcode/export/svg.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use std::fmt::Write;
 
 use crate::QRCode;
 
 /// A colour for `as_svg`. A string is a hex colour and gets a `#` prefix;
-/// a symbol (`sym("blue")`, Ruby's `:blue`) is a named colour used as is.
+/// `sym("blue")` is a named colour (or `currentColor`) used as is.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Color {
     Hex(String),
     Named(String),
 }
 
-/// Ruby symbol for a named colour: `sym("blue")` is `:blue`.
+/// A named colour for `as_svg`, written without `#`: `sym("blue")`.
 pub fn sym(name: impl Into<String>) -> Color {
     Color::Named(name.into())
 }
@@ -31,7 +31,6 @@ impl From<String> for Color {
 }
 
 impl Color {
-    // ruby: color = "##{color}" unless color.is_a?(Symbol)
     fn prefixed(&self) -> String {
         match self {
             Color::Hex(s) => format!("#{s}"),
@@ -40,7 +39,7 @@ impl Color {
     }
 }
 
-/// Options for `as_svg`. Unset options fall back to the Ruby defaults.
+/// Options for `as_svg`. Unset options use the defaults listed in the README.
 #[derive(Default, Clone, Debug)]
 pub struct SvgOptions {
     offset: Option<i64>,
@@ -97,7 +96,7 @@ impl SvgOptions {
         self.viewbox = Some(v);
         self
     }
-    /// Ruby: `svg_attributes: { id: "qr" }`, here `[("id", "qr")]`, in order.
+    /// Extra `<svg>` attributes, in order: `[("id", "qr")]`.
     pub fn svg_attributes<K: ToString, V: ToString>(
         mut self,
         v: impl IntoIterator<Item = (K, V)>,
@@ -118,8 +117,9 @@ const DEFAULT_SVG_ATTRIBUTES: [&str; 4] = [
 ];
 
 impl QRCode {
-    /// Ruby: `as_svg(offset:, offset_x:, offset_y:, fill:, color:, module_size:,
-    /// shape_rendering:, standalone:, use_path:, viewbox:, svg_attributes:)`.
+    /// An SVG document (or only the drawing, with `standalone: false`). Options:
+    /// `offset`, `offset_x`, `offset_y`, `fill`, `color`, `module_size`,
+    /// `shape_rendering`, `standalone`, `use_path`, `viewbox`, `svg_attributes`.
     pub fn as_svg(&self, options: impl FnOnce(SvgOptions) -> SvgOptions) -> String {
         let options = options(SvgOptions::default());
         let offset = options.offset.unwrap_or(0);
@@ -187,7 +187,6 @@ impl QRCode {
     }
 }
 
-// ruby: Export::SVG::Rect#build
 fn build_rect(
     modules: &[Vec<bool>],
     module_size: i64,
@@ -211,7 +210,6 @@ fn build_rect(
     result
 }
 
-// ruby: Export::SVG::Path direction constants
 const DIR_UP: usize = 0;
 const DIR_DOWN: usize = 1;
 const DIR_LEFT: usize = 2;
@@ -221,7 +219,6 @@ const DIR_PATH_COMMANDS: [&str; 4] = ["v-", "v", "h-", "h"];
 
 type Edge = (usize, usize, usize);
 
-// ruby: Export::SVG::Path#build
 fn build_path(
     modules: &[Vec<bool>],
     module_size: i64,
@@ -284,7 +281,7 @@ fn build_path(
         }
         (search_y, search_x) = (found_y, found_x);
 
-        // Unreachable while edge_count > 0; Ruby would raise on nil here.
+        // Unreachable while edge_count > 0.
         let Some(start_edge) = start_edge else { break };
         let _ = write!(path, "M{} {}", start_edge.0, start_edge.1);
 
@@ -293,7 +290,6 @@ fn build_path(
         let mut current_count = 0;
 
         while let Some(edge @ (ex, ey, edir)) = current_edge {
-            // ruby: cell.delete(current_edge) removes every equal element
             let cell = &mut edge_matrix[ey][ex];
             let before = cell.len();
             cell.retain(|e| *e != edge);

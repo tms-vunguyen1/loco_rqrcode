@@ -1,6 +1,6 @@
-//! Same cases and same timing method as benches/ruby/bench.rb, so the two
-//! can be compared: calibrate a batch to ~100 ms, run 15 batches, report the
-//! median time per operation. Run: cargo bench --bench compare
+//! Timing of encoding and of each renderer: a batch is calibrated to
+//! ~100 ms, run 15 times, and the median time per operation is reported.
+//! Run: cargo bench
 
 use loco_rqrcode::{Level, QRCode, kw};
 use std::hint::black_box;
@@ -63,5 +63,15 @@ fn main() {
     });
     measure("as_svg (path)", || {
         black_box(qr.as_svg(kw! {use_path: true}));
+    });
+    #[cfg(feature = "png")]
+    measure("as_png", || {
+        black_box(qr.as_png(kw! {}).unwrap());
+    });
+    #[cfg(feature = "png")]
+    let png = qr.as_png(kw! {}).unwrap();
+    #[cfg(feature = "png")]
+    measure("png.to_s()", || {
+        black_box(png.to_s());
     });
 }

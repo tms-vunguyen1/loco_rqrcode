@@ -1,5 +1,5 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_math.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use super::qr_code::{Error, Result};
 
@@ -31,7 +31,6 @@ const fn log_table() -> [i32; 256] {
 const EXP_TABLE: [u32; 256] = exp_table();
 const LOG_TABLE: [i32; 256] = log_table();
 
-// ruby: QRMath.glog. `None` stands for Ruby's nil, which would fail on `n < 1`.
 pub(crate) fn glog(n: Option<u32>) -> Result<i32> {
     match n {
         Some(n) if n >= 1 => Ok(LOG_TABLE[n as usize]),
@@ -40,7 +39,6 @@ pub(crate) fn glog(n: Option<u32>) -> Result<i32> {
     }
 }
 
-// ruby: QRMath.gexp
 pub(crate) fn gexp(mut n: i32) -> u32 {
     while n < 0 {
         n += 255;

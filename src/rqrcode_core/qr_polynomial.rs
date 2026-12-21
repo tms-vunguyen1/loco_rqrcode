@@ -1,19 +1,17 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_polynomial.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use super::qr_code::{Error, Result};
 use super::qr_math::{gexp, glog};
 
-// Coefficients are `Option` because the Ruby arrays can hold nil
-// (`Array.new(n)`), and nil behaves differently from 0 (it is never stripped
-// as a leading zero).
+// Coefficients are `Option`: an unset coefficient behaves differently from 0
+// (it is never stripped as a leading zero).
 #[derive(Clone)]
 pub(crate) struct QRPolynomial {
     num: Vec<Option<u32>>,
 }
 
 impl QRPolynomial {
-    // ruby: QRPolynomial#initialize
     pub(crate) fn new(num: &[Option<u32>], shift: usize) -> Result<Self> {
         if num.is_empty() {
             return Err(Error::RunTime(format!("{}/{}", num.len(), shift)));
@@ -35,7 +33,6 @@ impl QRPolynomial {
         self.num.len()
     }
 
-    // ruby: QRPolynomial#multiply
     pub(crate) fn multiply(&self, e: &QRPolynomial) -> Result<Self> {
         let mut num = vec![None; self.get_length() + e.get_length() - 1];
         for i in 0..self.get_length() {
@@ -47,7 +44,6 @@ impl QRPolynomial {
         QRPolynomial::new(&num, 0)
     }
 
-    // ruby: QRPolynomial#mod (iterative form of the tail recursion)
     pub(crate) fn r#mod(&self, e: &QRPolynomial) -> Result<Self> {
         let mut current = self.clone();
         loop {

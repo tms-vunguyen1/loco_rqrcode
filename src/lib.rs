@@ -18,12 +18,15 @@ pub use export::{Png, PngColor, PngOptions};
 pub use qrcode::QRCode;
 pub use rqrcode_core::{Data, Error, Level, Mode, QRCodeOptions, Result, Segment, ToSOptions};
 
-/// The rqrcode gem version this crate is ported from and tested against.
+#[doc(hidden)]
+#[deprecated(since = "0.2.1", note = "no longer meaningful; will be removed")]
 pub const RQRCODE_VERSION: &str = "3.2.0";
-/// The rqrcode_core gem version this crate is ported from and tested against.
+#[doc(hidden)]
+#[deprecated(since = "0.2.1", note = "no longer meaningful; will be removed")]
 pub const RQRCODE_CORE_VERSION: &str = "2.1.0";
 
-/// Ruby-style keyword arguments: `kw!{level: Level::M, size: 4}`.
+/// Keyword-style options: `kw!{level: Level::M, size: 4}`. List only the
+/// options to change; the rest keep their defaults. `kw!{}` means none.
 ///
 /// Expands to a closure calling the option setters of the same name, so a
 /// misspelt key is a compile error naming the options type.
