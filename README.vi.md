@@ -11,7 +11,7 @@
 
 **loco_rqrcode** là thư viện tạo mã QR và xuất ra nhiều định dạng khác nhau. Đây là bản port không chính thức sang Rust của gem Ruby [rqrcode](https://github.com/whomwah/rqrcode) (rqrcode 3.2.0 / rqrcode_core 2.1.0), không liên quan đến tác giả gốc.
 
-Đã quen rqrcode thì dùng crate này không cần học thêm: cùng tên method, cùng tên option, cùng giá trị mặc định, và **output trùng từng byte**. Điều này được kiểm chứng bằng fixture sinh từ chính gem thật. Crate được làm cho người dùng [Loco](https://loco.rs), nhưng dùng được trong mọi project Rust.
+Đã quen rqrcode thì dùng crate này không cần học thêm: cùng tên method, cùng tên option, cùng giá trị mặc định, và **output trùng từng byte** (với PNG: ảnh trùng từng pixel). Điều này được kiểm chứng bằng fixture sinh từ chính gem thật. Crate được làm cho người dùng [Loco](https://loco.rs), nhưng dùng được trong mọi project Rust.
 
 https://github.com/user-attachments/assets/beb228dd-481c-4c4f-b192-9cd9ba20d039
 
@@ -23,7 +23,7 @@ Thêm vào `Cargo.toml` của ứng dụng:
 
 ```toml
 [dependencies]
-loco_rqrcode = "0.1"
+loco_rqrcode = "0.2"
 ```
 
 hoặc chạy:
@@ -252,11 +252,93 @@ quiet_zone_size - Khoảng đệm quanh mã, tính bằng số module
 
 ### `as_png`
 
-Chưa có. Dự kiến ở bản 0.2, khớp từng pixel với gem.
+Trả về một `Png`, bản port của `ChunkyPNG::Image` mà rqrcode trả về: một ảnh trong bộ nhớ, có thể đọc từng pixel (`width()`, `height()`, `pixels()`, `get_pixel(x, y)`), mã hóa bằng `to_s()` / `to_blob()`, hoặc lưu bằng `save(path)`. Cần feature `png`, feature này bật sẵn theo mặc định.
+
+```text
+Option:
+
+fill  - Màu nền (mặc định "white")
+color - Màu module (mặc định "black")
+file  - Lưu thêm ảnh ra đường dẫn này, dạng xám 1-bit giống rqrcode
+compression - Mức nén Zlib 0..=9 dùng cho `file`
+              (mặc định 6)
+
+Có hai thuật toán tính kích thước.
+
+* Kiểu gốc, có thể cho ảnh mờ, khó quét
+* Kiểu Google Chart API, chọn kích thước module để vừa với kích thước ảnh đã cho
+
+Kiểu Google được dùng khi không truyền option nào, hoặc khi có option size.
+
+*Kiểu Google*
+
+size            - Kích thước cả ảnh PNG, tính bằng pixel. Kích thước module được tính để vừa.
+                  (mặc định 120)
+border_modules  - Độ rộng viền trắng quanh các module, tính bằng số module
+                  (mặc định 4)
+
+-- ĐỪNG ĐỔI border_modules NẾU KHÔNG NẮM RÕ YÊU CẦU VỀ QUIET ZONE CỦA MÃ QR --
+
+*Kiểu gốc*
+
+module_px_size    - Số pixel cho mỗi module
+                    (mặc định 6)
+border_modules    - Độ rộng viền, tính bằng số module
+                    (mặc định 4)
+resize_gte_to     - Chọn module_px_size để ảnh có ít nhất ngần này pixel
+resize_exactly_to - Resize ảnh đã vẽ về đúng ngần này pixel
+                    (láng giềng gần nhất, giống ChunkyPNG)
+```
+
+Ví dụ
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qrcode = QRCode::new("http://github.com/", kw! {})?;
+
+    // NOTE: showing with default options specified explicitly
+    let png = qrcode.as_png(kw! {
+        border_modules: 4,
+        color: "black",
+        fill: "white",
+        module_px_size: 6,
+        size: 120,
+    })?;
+
+    assert_eq!((png.width(), png.height()), (120, 120));
+    std::fs::write(std::env::temp_dir().join("github-qrcode.png"), png.to_s()).unwrap();
+    Ok(())
+}
+```
+
+![Mã QR chứa URL github](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/github-qrcode.png)
+
+Màu theo quy tắc của ChunkyPNG, viết như sau:
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qr = QRCode::new("http://github.com/", kw! {})?;
+    qr.as_png(kw! {color: "red"})?;                // "red", "Light Blue @ 0.5"
+    qr.as_png(kw! {color: "#fc0000"})?;            // "#fc0000", "fc0", "#fc000080"
+    qr.as_png(kw! {color: 0xfc0000ffu32})?;        // 0xfc0000ff
+    qr.as_png(kw! {color: ("red", 128)})?;         // ["red", 128]
+    qr.as_png(kw! {color: (252, 0, 0)})?;          // [252, 0, 0]
+    qr.as_png(kw! {fill: (255, 255, 255, 0)})?;    // [255, 255, 255, 0]
+    Ok(())
+}
+```
+
+Giống ChunkyPNG, chuỗi chỉ gồm chữ số được hiểu là số nguyên thập phân: `"000"` là `0`, tức màu đen trong suốt, không phải `#000`. Muốn màu đen thì viết `"#000"`.
+
+`to_s()` và `save()` ghi PNG không mất dữ liệu: xám 1-bit nếu ảnh chỉ có đen và trắng, ngược lại là RGBA 8-bit. ChunkyPNG có thể chọn cách mã hóa khác (ví dụ màu theo bảng index), nhưng pixel vẫn như nhau. `file` luôn ghi xám 1-bit bất kể màu, giống hệt rqrcode, nên màu sáng có thể thành trắng: muốn giữ màu thì dùng `png.save(path)`.
 
 ## Xử lý lỗi
 
-Ở những chỗ rqrcode raise exception, loco_rqrcode trả về `Err` với đúng message đó. Hai variant tương ứng với hai class lỗi của gem.
+Ở những chỗ rqrcode raise exception, loco_rqrcode trả về `Err` với đúng message đó. `Error` có `#[non_exhaustive]`, nên khi `match` cần thêm nhánh `_`.
 
 ```rust
 use loco_rqrcode::{Error, Mode, QRCode, kw};
@@ -264,7 +346,7 @@ use loco_rqrcode::{Error, Mode, QRCode, kw};
 fn main() {
     match QRCode::new("abc", kw! {mode: Mode::Number}) {
         Err(Error::Argument(message)) => assert_eq!(message, "Not a numeric string `abc`"),
-        Err(Error::RunTime(message)) => panic!("unexpected: {message}"),
+        Err(other) => panic!("unexpected: {other}"),
         Ok(_) => panic!("expected an error"),
     }
 
@@ -278,6 +360,7 @@ fn main() {
 |---|---|
 | `RQRCodeCore::QRCodeArgumentError` | `Error::Argument(message)` |
 | `RQRCodeCore::QRCodeRunTimeError` | `Error::RunTime(message)` |
+| `ArgumentError` (màu không hợp lệ), `ZeroDivisionError` (`resize_exactly_to: 0`) của `as_png` | `Error::Png(message)` |
 
 ## Ruby → Rust
 
@@ -319,7 +402,7 @@ pub fn routes() -> Routes {
 
 ## Độ tương thích
 
-Mọi ca dưới đây được sinh bằng cách chạy gem thật (Ruby 3.2.1, rqrcode 3.2.0, rqrcode_core 2.1.0), và output Rust phải trùng từng byte. Script sinh fixture được giữ ở tag [`ruby-fixtures-3.2.0`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0/fixtures/ruby).
+Mọi ca dưới đây được sinh bằng cách chạy gem thật (Ruby 3.2.1, rqrcode 3.2.0, rqrcode_core 2.1.0), và output Rust phải trùng từng byte (với file PNG: giải mã ra cùng pixel). Script sinh fixture được giữ ở tag [`ruby-fixtures-3.2.0-png`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0-png/fixtures/ruby).
 
 | Tính năng | Số ca | Khớp |
 |---|---|---|
@@ -329,10 +412,13 @@ Mọi ca dưới đây được sinh bằng cách chạy gem thật (Ruby 3.2.1,
 | `as_ansi` | 71 | 100% |
 | `as_html` | 8 | 100% |
 | `as_svg` (rect and path) | 228 | 100% |
+| `as_png` (image, `to_s`, `file`) | 187 | 100% |
+
+Với `as_png`, ảnh trả về được so tuyệt đối (kích thước và từng pixel), và mỗi file PNG ghi ra (`to_s` và `file`) khi giải mã phải ra đúng các pixel như của gem.
 
 Test cũng sẽ fail nếu fixture thiếu bất kỳ tổ hợp nào trong 40 version × 4 level, hoặc thiếu một trong 8 mask.
 
-Mọi lời gọi trong bộ test gốc của hai gem đều được chạy lại, trừ 30 lời gọi của rqrcode_core không viết được bằng Rust: 23 lời gọi có level không hợp lệ (`level: :a`...) và 7 lời gọi có data không phải chuỗi hay mảng segment (xem [Khác biệt so với Ruby](#khác-biệt-so-với-ruby)). Không bỏ lời gọi nào từ bộ spec của rqrcode.
+Mọi lời gọi trong bộ test gốc của hai gem đều được chạy lại, trừ 30 lời gọi của rqrcode_core không viết được bằng Rust: 23 lời gọi có level không hợp lệ (`level: :a`...) và 7 lời gọi có data không phải chuỗi hay mảng segment (xem [Khác biệt so với Ruby](#khác-biệt-so-với-ruby)). Từ bộ spec của rqrcode, có 1 lời gọi `as_png` bị bỏ: nó yêu cầu `file` ghi ra PNG truecolor 8-bit có interlace, điều mà encoder PNG đơn giản không hỗ trợ.
 
 ## Benchmark
 
@@ -375,7 +461,11 @@ Mọi hành vi Ruby dưới đây đều đã được kiểm bằng cách chạ
 | Message lỗi khi đưa data không phải UTF-8 vào mode number/alphanumeric chứa byte thô | Byte lỗi hiển thị thành U+FFFD | Chuỗi Rust là UTF-8 |
 | `offset`/`offset_x`/`offset_y` của `as_svg` đi qua `.to_i` (chuỗi, số thực bị cắt phần lẻ); `module_size: 1.5` cho ra `width="31.5"`, `module_size: "5"` raise `TypeError` | Chỉ nhận số nguyên | Option có kiểu |
 | `inspect`, `dark?` (đã deprecated) | Không port | `inspect` in ra địa chỉ object |
-| `as_png` | Chưa có (dự kiến ở 0.2, khớp từng pixel) | |
+| Màu của `as_png` dạng `[r, g, b]`, `[r, g, b, a]`, `["red", 128]` | `(r, g, b)`, `(r, g, b, a)`, `("red", 128)` | Dùng tuple thay cho mảng |
+| `as_png(color_mode:, bit_depth:, interlace:)` cho `file` | Không có; `file` luôn ghi xám 1-bit (mặc định của gem) | Encoder PNG được làm đơn giản; muốn giữ màu thì dùng `png.save(path)` |
+| `png.to_s` chọn cách mã hóa nhỏ nhất (xám, bảng index, RGB...) | Xám 1-bit nếu chỉ có đen trắng, ngược lại RGBA 8-bit | Pixel như nhau, file có thể lớn hơn |
+| Thành phần màu lớn hơn 255, hoặc chuỗi số vượt 32 bit, cho ra pixel không vừa 32 bit | `Error::Png` | Pixel kiểu `u32` |
+| Kích thước `as_png` làm tràn số pixel hoặc không cấp phát nổi (ví dụ `size: 2**40`) vẫn cố tạo ảnh | `Error::Png("PNG size is too large")` (message tự đặt, không có trong gem) | Rust không panic |
 
 ## Tài liệu API
 

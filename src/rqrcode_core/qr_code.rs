@@ -10,20 +10,24 @@ use super::qr_rs_block::QRRSBlock;
 use super::qr_segment::{QRSegment, Writer};
 use super::qr_util;
 
-/// Errors raised by the gem, one variant per Ruby error class.
-/// Messages are identical to the Ruby ones.
+/// Errors raised by the gem. Messages are identical to the Ruby ones.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Error {
     /// `RQRCodeCore::QRCodeArgumentError`
     Argument(String),
     /// `RQRCodeCore::QRCodeRunTimeError`
     RunTime(String),
+    /// What `as_png` raises in Ruby through ChunkyPNG (`ArgumentError` for an
+    /// unknown colour, `ZeroDivisionError` for `resize_exactly_to: 0`), and
+    /// I/O errors when writing `file`.
+    Png(String),
 }
 
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Error::Argument(m) | Error::RunTime(m) => f.write_str(m),
+            Error::Argument(m) | Error::RunTime(m) | Error::Png(m) => f.write_str(m),
         }
     }
 }

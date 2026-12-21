@@ -13,6 +13,8 @@ mod qrcode;
 pub mod rqrcode_core;
 
 pub use export::{AnsiOptions, Color, SvgOptions, sym};
+#[cfg(feature = "png")]
+pub use export::{Png, PngColor, PngOptions};
 pub use qrcode::QRCode;
 pub use rqrcode_core::{Data, Error, Level, Mode, QRCodeOptions, Result, Segment, ToSOptions};
 

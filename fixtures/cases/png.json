@@ -1,0 +1,6003 @@
+{
+  "meta": {
+    "generator": "fixtures/ruby/generate.rb",
+    "ruby": "3.2.1",
+    "rqrcode": "3.2.0",
+    "rqrcode_core": "2.1.0"
+  },
+  "cases": [
+    {
+      "id": "png-0-0",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "5570c3e199c99a4efda3db50b6865db9c88156119445f67ec5b78f33884392a8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "5570c3e199c99a4efda3db50b6865db9c88156119445f67ec5b78f33884392a8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-1",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "5570c3e199c99a4efda3db50b6865db9c88156119445f67ec5b78f33884392a8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "5570c3e199c99a4efda3db50b6865db9c88156119445f67ec5b78f33884392a8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-2",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 300
+      },
+      "file": false,
+      "image": {
+        "width": 300,
+        "height": 300,
+        "sha256": "c584973bf4794d3525d1d0d010b230030c730494a8ea6e3f6685d2e2e5da1dd0",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 300,
+        "height": 300,
+        "sha256": "c584973bf4794d3525d1d0d010b230030c730494a8ea6e3f6685d2e2e5da1dd0",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-3",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 57
+      },
+      "file": false,
+      "image": {
+        "width": 57,
+        "height": 57,
+        "sha256": "7635daf5e5023063bdda3035a7ea6ccca75d20f61402a1b9dbe74014765321ef",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 57,
+        "height": 57,
+        "sha256": "7635daf5e5023063bdda3035a7ea6ccca75d20f61402a1b9dbe74014765321ef",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-4",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 10
+      },
+      "file": false,
+      "image": {
+        "width": 10,
+        "height": 10,
+        "sha256": "c323c96b39b5155a4788a606c6fc05571befd551e693af4ec6b7f369cc42a834",
+        "colors": [
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 10,
+        "height": 10,
+        "sha256": "c323c96b39b5155a4788a606c6fc05571befd551e693af4ec6b7f369cc42a834",
+        "colors": [
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-5",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 0
+      },
+      "file": false,
+      "image": {
+        "width": 0,
+        "height": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "colors": [
+
+        ]
+      },
+      "to_s": null
+    },
+    {
+      "id": "png-0-6",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 200,
+        "border_modules": 0
+      },
+      "file": false,
+      "image": {
+        "width": 200,
+        "height": 200,
+        "sha256": "f5423656e8be07ff364684fe6930d97b38a40d4b441290007638dd535fd2e52a",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 200,
+        "height": 200,
+        "sha256": "f5423656e8be07ff364684fe6930d97b38a40d4b441290007638dd535fd2e52a",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-7",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120,
+        "border_modules": 1
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "135128614d65ed62ea318cdd2197f6b2aa9c7ad22589cf07b4eb5f64092dc169",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "135128614d65ed62ea318cdd2197f6b2aa9c7ad22589cf07b4eb5f64092dc169",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-8",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "border_modules": 2
+      },
+      "file": false,
+      "image": {
+        "width": 150,
+        "height": 150,
+        "sha256": "fa545dcc3e8d22f7627f9835420419ee06c65b3ae0e9276813461eb39b8f006b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 150,
+        "height": 150,
+        "sha256": "fa545dcc3e8d22f7627f9835420419ee06c65b3ae0e9276813461eb39b8f006b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-9",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "module_px_size": 1
+      },
+      "file": false,
+      "image": {
+        "width": 29,
+        "height": 29,
+        "sha256": "86b22b26290fdf580331d858c1c40d02be524930fd4dcc4822debeb6c7fced67",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 29,
+        "height": 29,
+        "sha256": "86b22b26290fdf580331d858c1c40d02be524930fd4dcc4822debeb6c7fced67",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-10",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "module_px_size": 3,
+        "border_modules": 2
+      },
+      "file": false,
+      "image": {
+        "width": 75,
+        "height": 75,
+        "sha256": "9096dc82580bb96962d0ccb830980d97d7282f01edf16c098106bcb7babd7c46",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 75,
+        "height": 75,
+        "sha256": "9096dc82580bb96962d0ccb830980d97d7282f01edf16c098106bcb7babd7c46",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-11",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "border": 10
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "49c3b622722956aff080fa7174b3da9546474fc4189d3bf7a51248d6eec6efa1",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "49c3b622722956aff080fa7174b3da9546474fc4189d3bf7a51248d6eec6efa1",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-12",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "red"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "9f7140e0363c269bc835e9eff76cf4a78dad677a09bcdf312815b68c4395965f",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "9f7140e0363c269bc835e9eff76cf4a78dad677a09bcdf312815b68c4395965f",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-13",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "#ff0"
+        },
+        "color": {
+          "str": "0x112233"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "64050ef4767fe799aca6744d75e3b06c28a4e7d314411776c2e9c0a794159075",
+        "colors": [
+          "112233ff",
+          "ffff00ff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "64050ef4767fe799aca6744d75e3b06c28a4e7d314411776c2e9c0a794159075",
+        "colors": [
+          "112233ff",
+          "ffff00ff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-14",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "000"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "ee231f8402447c4c07dbd47b0d9f5dbc8350402043652d1b791a1d2295daeb99",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "ee231f8402447c4c07dbd47b0d9f5dbc8350402043652d1b791a1d2295daeb99",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-15",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "123456"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "2d4f74beb8445acbb5bcc507e2f10aea253d6d8d5a0d6ae63e29d44c1a88a3f8",
+        "colors": [
+          "0001e240",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "2d4f74beb8445acbb5bcc507e2f10aea253d6d8d5a0d6ae63e29d44c1a88a3f8",
+        "colors": [
+          "0001e240",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-16",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "fff"
+        },
+        "fill": {
+          "str": "000"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "ca9542c194958889ae29d26d7d1682b9577f283ef41c394125cc9b7cf347a5e0",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "ca9542c194958889ae29d26d7d1682b9577f283ef41c394125cc9b7cf347a5e0",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-17",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "Light Blue @ 0.5"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "2772f2ccd7465dbe1626203681e17e922686897ffe28739e090ba3e2085c5612",
+        "colors": [
+          "add8e680",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "2772f2ccd7465dbe1626203681e17e922686897ffe28739e090ba3e2085c5612",
+        "colors": [
+          "add8e680",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-18",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "dark_slate_gray"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "07fce9a15d4eab88f2535485343798034fb7c59c341977a04d25f29a79e220a2",
+        "colors": [
+          "2f4f4fff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "07fce9a15d4eab88f2535485343798034fb7c59c341977a04d25f29a79e220a2",
+        "colors": [
+          "2f4f4fff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-19",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "#abcdef80"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "05fa2923ddcef0e3cd6f5d00499d410b64897d44f7a721aae9535bfdc44b56b8",
+        "colors": [
+          "abcdef80",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "05fa2923ddcef0e3cd6f5d00499d410b64897d44f7a721aae9535bfdc44b56b8",
+        "colors": [
+          "abcdef80",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-20",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "str": "red"
+            },
+            {
+              "int": 128
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "91119ce084a64a5c60b2982c2ee6ac7b90343201926e5be14bb080d108f4a181",
+        "colors": [
+          "ff000080",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "91119ce084a64a5c60b2982c2ee6ac7b90343201926e5be14bb080d108f4a181",
+        "colors": [
+          "ff000080",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-21",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "int": 10
+            },
+            {
+              "int": 20
+            },
+            {
+              "int": 30
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "a4568875e9915908809f9fb3ba452cc6a6fa696d455a85dadfd51d7d92f0f30c",
+        "colors": [
+          "0a141eff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "a4568875e9915908809f9fb3ba452cc6a6fa696d455a85dadfd51d7d92f0f30c",
+        "colors": [
+          "0a141eff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-22",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "int": 10
+            },
+            {
+              "int": 20
+            },
+            {
+              "int": 30
+            },
+            {
+              "int": 40
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "34d99c2dd2c3cb53f752839dc1b1c8936a9dedb528eedca862c527c27b4d98bf",
+        "colors": [
+          "0a141e28",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "34d99c2dd2c3cb53f752839dc1b1c8936a9dedb528eedca862c527c27b4d98bf",
+        "colors": [
+          "0a141e28",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-23",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "int": 305420031
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "5f9b41c1cbf05ea554b3ea10f4a56dd772ec68356bd25f5550a40409b24ba07e",
+        "colors": [
+          "123456ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "5f9b41c1cbf05ea554b3ea10f4a56dd772ec68356bd25f5550a40409b24ba07e",
+        "colors": [
+          "123456ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-24",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "array": [
+            {
+              "str": "#0f0"
+            },
+            {
+              "int": 0
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "363621d0d875d1f74f0bc08118b0902f2f836d209aef97d84734d8d6f2f98843",
+        "colors": [
+          "000000ff",
+          "00ff0000"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "363621d0d875d1f74f0bc08118b0902f2f836d209aef97d84734d8d6f2f98843",
+        "colors": [
+          "000000ff",
+          "00ff0000"
+        ]
+      }
+    },
+    {
+      "id": "png-0-25",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120,
+        "color": {
+          "str": "navy"
+        },
+        "fill": {
+          "str": "ivory"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "b62f72886feee3e601e8655febb46ae315c169cac90e1f5ff1e0c387ae07201e",
+        "colors": [
+          "000080ff",
+          "fffff0ff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "b62f72886feee3e601e8655febb46ae315c169cac90e1f5ff1e0c387ae07201e",
+        "colors": [
+          "000080ff",
+          "fffff0ff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-26",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 300
+      },
+      "file": false,
+      "image": {
+        "width": 300,
+        "height": 300,
+        "sha256": "37d176dba519f6c121d8eafff2873c97dff7f5b52338ee68ab9a78895a9d6056",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 300,
+        "height": 300,
+        "sha256": "37d176dba519f6c121d8eafff2873c97dff7f5b52338ee68ab9a78895a9d6056",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-27",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 50,
+        "height": 50,
+        "sha256": "f571e5ed4acc50b5ac2e7231facccf7146cdf1a5148d48ad6cc13fc14b7a0d15",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 50,
+        "height": 50,
+        "sha256": "f571e5ed4acc50b5ac2e7231facccf7146cdf1a5148d48ad6cc13fc14b7a0d15",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-28",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 174
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "49c3b622722956aff080fa7174b3da9546474fc4189d3bf7a51248d6eec6efa1",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "49c3b622722956aff080fa7174b3da9546474fc4189d3bf7a51248d6eec6efa1",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-29",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_gte_to": 200
+      },
+      "file": false,
+      "image": {
+        "width": 203,
+        "height": 203,
+        "sha256": "c803092a59aefe11952b765343ca5c42b1bcfc63e6675c4edb13c9ed96e3d614",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 203,
+        "height": 203,
+        "sha256": "c803092a59aefe11952b765343ca5c42b1bcfc63e6675c4edb13c9ed96e3d614",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-30",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_gte_to": 0
+      },
+      "file": false,
+      "image": {
+        "width": 0,
+        "height": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "colors": [
+
+        ]
+      },
+      "to_s": null
+    },
+    {
+      "id": "png-0-31",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_gte_to": 200,
+        "resize_exactly_to": 99
+      },
+      "file": false,
+      "image": {
+        "width": 99,
+        "height": 99,
+        "sha256": "8bd97e66fd45ee8e2a51f959c9861acebc1e643af78fc7b709db5db9ccf45c09",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 99,
+        "height": 99,
+        "sha256": "8bd97e66fd45ee8e2a51f959c9861acebc1e643af78fc7b709db5db9ccf45c09",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-32",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120,
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "5570c3e199c99a4efda3db50b6865db9c88156119445f67ec5b78f33884392a8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "5570c3e199c99a4efda3db50b6865db9c88156119445f67ec5b78f33884392a8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-0-33",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 0
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "divided by 0"
+      }
+    },
+    {
+      "id": "png-0-34",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "nope"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Unknown color name nope!"
+      }
+    },
+    {
+      "id": "png-0-35",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "#12"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"#12\"!"
+      }
+    },
+    {
+      "id": "png-0-36",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "transparent"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Unknown color name transparent!"
+      }
+    },
+    {
+      "id": "png-0-37",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": ""
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"\"!"
+      }
+    },
+    {
+      "id": "png-0-38",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "nope1"
+        },
+        "color": {
+          "str": "nope2"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"nope1\"!"
+      }
+    },
+    {
+      "id": "png-1-0",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-1",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-2",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 300
+      },
+      "file": false,
+      "image": {
+        "width": 300,
+        "height": 300,
+        "sha256": "c63a36a2dee130467ee5d7f7d3fb34bcf5bb136d87f64af4b9ec8ac947057bae",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 300,
+        "height": 300,
+        "sha256": "c63a36a2dee130467ee5d7f7d3fb34bcf5bb136d87f64af4b9ec8ac947057bae",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-3",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 57
+      },
+      "file": false,
+      "image": {
+        "width": 57,
+        "height": 57,
+        "sha256": "5028ddb0a04e13f4633fab8f8976efe14298feb3bcd03b5224af4be476714398",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 57,
+        "height": 57,
+        "sha256": "5028ddb0a04e13f4633fab8f8976efe14298feb3bcd03b5224af4be476714398",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-4",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 10
+      },
+      "file": false,
+      "image": {
+        "width": 10,
+        "height": 10,
+        "sha256": "c323c96b39b5155a4788a606c6fc05571befd551e693af4ec6b7f369cc42a834",
+        "colors": [
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 10,
+        "height": 10,
+        "sha256": "c323c96b39b5155a4788a606c6fc05571befd551e693af4ec6b7f369cc42a834",
+        "colors": [
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-5",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 0
+      },
+      "file": false,
+      "image": {
+        "width": 0,
+        "height": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "colors": [
+
+        ]
+      },
+      "to_s": null
+    },
+    {
+      "id": "png-1-6",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 200,
+        "border_modules": 0
+      },
+      "file": false,
+      "image": {
+        "width": 200,
+        "height": 200,
+        "sha256": "9997ebb7cb46289de9a3cb99aa1974a9af983794ced09b2e2663a20eedf48f48",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 200,
+        "height": 200,
+        "sha256": "9997ebb7cb46289de9a3cb99aa1974a9af983794ced09b2e2663a20eedf48f48",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-7",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120,
+        "border_modules": 1
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-8",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "border_modules": 2
+      },
+      "file": false,
+      "image": {
+        "width": 198,
+        "height": 198,
+        "sha256": "3bfac5514932fb81f1f3155cad30390c8be94973d495da6d8733ab3dfc154486",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 198,
+        "height": 198,
+        "sha256": "3bfac5514932fb81f1f3155cad30390c8be94973d495da6d8733ab3dfc154486",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-9",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "module_px_size": 1
+      },
+      "file": false,
+      "image": {
+        "width": 37,
+        "height": 37,
+        "sha256": "d9c3bd71df24e4e2913607dc58a109a1e302f75b31638af944920f2dd6ae097d",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 37,
+        "height": 37,
+        "sha256": "d9c3bd71df24e4e2913607dc58a109a1e302f75b31638af944920f2dd6ae097d",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-10",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "module_px_size": 3,
+        "border_modules": 2
+      },
+      "file": false,
+      "image": {
+        "width": 99,
+        "height": 99,
+        "sha256": "55a35a8b30eb02cdd45fe579eb7e18ba106b9986696644b66a8cdec97efeec60",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 99,
+        "height": 99,
+        "sha256": "55a35a8b30eb02cdd45fe579eb7e18ba106b9986696644b66a8cdec97efeec60",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-11",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "border": 10
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-12",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "red"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "272ea26393e7b5852f63d8447822eee442b46edf20a66269f9a4f1854cdfeeaa",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "272ea26393e7b5852f63d8447822eee442b46edf20a66269f9a4f1854cdfeeaa",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-13",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "#ff0"
+        },
+        "color": {
+          "str": "0x112233"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "73614fba4e0cacfe0d863c1365ca29b79c0c029fa7f5183a89802302d0a7bab8",
+        "colors": [
+          "112233ff",
+          "ffff00ff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "73614fba4e0cacfe0d863c1365ca29b79c0c029fa7f5183a89802302d0a7bab8",
+        "colors": [
+          "112233ff",
+          "ffff00ff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-14",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "000"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "a18099fba920edcdbffb94b1832759778ec3c522597c5860b6894a456c7b9f74",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "a18099fba920edcdbffb94b1832759778ec3c522597c5860b6894a456c7b9f74",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-15",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "123456"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "aea8ffbe2877ddb0f5c33aac8b4b899307446c2f341c89734e9475d3dc4e24ec",
+        "colors": [
+          "0001e240",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "aea8ffbe2877ddb0f5c33aac8b4b899307446c2f341c89734e9475d3dc4e24ec",
+        "colors": [
+          "0001e240",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-16",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "fff"
+        },
+        "fill": {
+          "str": "000"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "4bb703058d8a73fb48e1e19d575ac847b0aae41826fca1e1bc57974c2ee674fa",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "4bb703058d8a73fb48e1e19d575ac847b0aae41826fca1e1bc57974c2ee674fa",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-17",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "Light Blue @ 0.5"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "c3658b773f2e76ca820629d70b9f7c4cd2c0ed38bb67c72571bcacdd89732e88",
+        "colors": [
+          "add8e680",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "c3658b773f2e76ca820629d70b9f7c4cd2c0ed38bb67c72571bcacdd89732e88",
+        "colors": [
+          "add8e680",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-18",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "dark_slate_gray"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "2325e2b8a01155c56cffc03a7c0b142bd0e3aba33fd059bd85d6e65b370daa65",
+        "colors": [
+          "2f4f4fff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "2325e2b8a01155c56cffc03a7c0b142bd0e3aba33fd059bd85d6e65b370daa65",
+        "colors": [
+          "2f4f4fff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-19",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "#abcdef80"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "b6add9e4f81ef042b4ee37e98e4a89fac72b215422f3748601669e307b83b1b9",
+        "colors": [
+          "abcdef80",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "b6add9e4f81ef042b4ee37e98e4a89fac72b215422f3748601669e307b83b1b9",
+        "colors": [
+          "abcdef80",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-20",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "str": "red"
+            },
+            {
+              "int": 128
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "520cdd616f5a9aeefa68b1b756db5da09b4e5e7fd84bdcff7778bcd157aa3a89",
+        "colors": [
+          "ff000080",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "520cdd616f5a9aeefa68b1b756db5da09b4e5e7fd84bdcff7778bcd157aa3a89",
+        "colors": [
+          "ff000080",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-21",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "int": 10
+            },
+            {
+              "int": 20
+            },
+            {
+              "int": 30
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "cd7d0c121ff39bb067396165125d8be04966e541f7c92f30cd88eba5c6c1b8c4",
+        "colors": [
+          "0a141eff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "cd7d0c121ff39bb067396165125d8be04966e541f7c92f30cd88eba5c6c1b8c4",
+        "colors": [
+          "0a141eff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-22",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "int": 10
+            },
+            {
+              "int": 20
+            },
+            {
+              "int": 30
+            },
+            {
+              "int": 40
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "cc162f74c111c112d228f5661e477ed9a2c715fe02e9a4f495587379706711e1",
+        "colors": [
+          "0a141e28",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "cc162f74c111c112d228f5661e477ed9a2c715fe02e9a4f495587379706711e1",
+        "colors": [
+          "0a141e28",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-23",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "int": 305420031
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "e9b288cbcafd35db832030545cab8902a666e6ce6875c60c917ede63e2290c2d",
+        "colors": [
+          "123456ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "e9b288cbcafd35db832030545cab8902a666e6ce6875c60c917ede63e2290c2d",
+        "colors": [
+          "123456ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-24",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "array": [
+            {
+              "str": "#0f0"
+            },
+            {
+              "int": 0
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "fd135eb93dec46eeee9822c2a2f95b3e8a5dec8f990e684aa2e424dbbe01eeef",
+        "colors": [
+          "000000ff",
+          "00ff0000"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "fd135eb93dec46eeee9822c2a2f95b3e8a5dec8f990e684aa2e424dbbe01eeef",
+        "colors": [
+          "000000ff",
+          "00ff0000"
+        ]
+      }
+    },
+    {
+      "id": "png-1-25",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120,
+        "color": {
+          "str": "navy"
+        },
+        "fill": {
+          "str": "ivory"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "cd4454950df0fe5e4c624e89bb8b30ee8ab8c62356e205e7c5fe27945ef6cf34",
+        "colors": [
+          "000080ff",
+          "fffff0ff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "cd4454950df0fe5e4c624e89bb8b30ee8ab8c62356e205e7c5fe27945ef6cf34",
+        "colors": [
+          "000080ff",
+          "fffff0ff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-26",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 300
+      },
+      "file": false,
+      "image": {
+        "width": 300,
+        "height": 300,
+        "sha256": "f96aeca90b58fe8b9bcb53d292c7e0cf935ff26fec3357c51f702bbbbd5ed1b4",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 300,
+        "height": 300,
+        "sha256": "f96aeca90b58fe8b9bcb53d292c7e0cf935ff26fec3357c51f702bbbbd5ed1b4",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-27",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 50,
+        "height": 50,
+        "sha256": "a2d2e51cee87a3054b54e3531383ea02333dff2604ce6866aea8e9cad2833192",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 50,
+        "height": 50,
+        "sha256": "a2d2e51cee87a3054b54e3531383ea02333dff2604ce6866aea8e9cad2833192",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-28",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 174
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "2f5f8b7c15b3db552bb2116dc06a5970fbdcda062046bac48f9b1cfe2d17a100",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "2f5f8b7c15b3db552bb2116dc06a5970fbdcda062046bac48f9b1cfe2d17a100",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-29",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_gte_to": 200
+      },
+      "file": false,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-30",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_gte_to": 0
+      },
+      "file": false,
+      "image": {
+        "width": 0,
+        "height": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "colors": [
+
+        ]
+      },
+      "to_s": null
+    },
+    {
+      "id": "png-1-31",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_gte_to": 200,
+        "resize_exactly_to": 99
+      },
+      "file": false,
+      "image": {
+        "width": 99,
+        "height": 99,
+        "sha256": "1c75eca7b29fe461338d8f9d70231a601de7f2d3be45d3e4200c94348669acc4",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 99,
+        "height": 99,
+        "sha256": "1c75eca7b29fe461338d8f9d70231a601de7f2d3be45d3e4200c94348669acc4",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-32",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120,
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-1-33",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 0
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "divided by 0"
+      }
+    },
+    {
+      "id": "png-1-34",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "nope"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Unknown color name nope!"
+      }
+    },
+    {
+      "id": "png-1-35",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "#12"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"#12\"!"
+      }
+    },
+    {
+      "id": "png-1-36",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "transparent"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Unknown color name transparent!"
+      }
+    },
+    {
+      "id": "png-1-37",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": ""
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"\"!"
+      }
+    },
+    {
+      "id": "png-1-38",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "nope1"
+        },
+        "color": {
+          "str": "nope2"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"nope1\"!"
+      }
+    },
+    {
+      "id": "png-2-0",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "6614aa2d7e3de6228ca6ff91c94789d06f0dcbb5cb09f589a1b110a8468bed51",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "6614aa2d7e3de6228ca6ff91c94789d06f0dcbb5cb09f589a1b110a8468bed51",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-1",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 120
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "6614aa2d7e3de6228ca6ff91c94789d06f0dcbb5cb09f589a1b110a8468bed51",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "6614aa2d7e3de6228ca6ff91c94789d06f0dcbb5cb09f589a1b110a8468bed51",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-2",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 300
+      },
+      "file": false,
+      "image": {
+        "width": 300,
+        "height": 300,
+        "sha256": "3ae8386c2c1cd995a22f9d73d54e27f7ce9988a775cc8ba91de3bbb0cfb705ce",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 300,
+        "height": 300,
+        "sha256": "3ae8386c2c1cd995a22f9d73d54e27f7ce9988a775cc8ba91de3bbb0cfb705ce",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-3",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 57
+      },
+      "file": false,
+      "image": {
+        "width": 57,
+        "height": 57,
+        "sha256": "ec7392a8978200d9490b503a279d2062c5ea9f5d3794bce4487c7242e2340b93",
+        "colors": [
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 57,
+        "height": 57,
+        "sha256": "ec7392a8978200d9490b503a279d2062c5ea9f5d3794bce4487c7242e2340b93",
+        "colors": [
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-4",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 10
+      },
+      "file": false,
+      "image": {
+        "width": 10,
+        "height": 10,
+        "sha256": "c323c96b39b5155a4788a606c6fc05571befd551e693af4ec6b7f369cc42a834",
+        "colors": [
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 10,
+        "height": 10,
+        "sha256": "c323c96b39b5155a4788a606c6fc05571befd551e693af4ec6b7f369cc42a834",
+        "colors": [
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-5",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 0
+      },
+      "file": false,
+      "image": {
+        "width": 0,
+        "height": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "colors": [
+
+        ]
+      },
+      "to_s": null
+    },
+    {
+      "id": "png-2-6",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 200,
+        "border_modules": 0
+      },
+      "file": false,
+      "image": {
+        "width": 200,
+        "height": 200,
+        "sha256": "1f9f95bfc6caa8e03e14a6724c439ddea4108541047cd2988ba9ab2aeeeb64de",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 200,
+        "height": 200,
+        "sha256": "1f9f95bfc6caa8e03e14a6724c439ddea4108541047cd2988ba9ab2aeeeb64de",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-7",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 120,
+        "border_modules": 1
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "afeaef15a4dd35ef4abe879a365e206af2e689aa4f0d1e495b4bde634d321e33",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "afeaef15a4dd35ef4abe879a365e206af2e689aa4f0d1e495b4bde634d321e33",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-8",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "border_modules": 2
+      },
+      "file": false,
+      "image": {
+        "width": 366,
+        "height": 366,
+        "sha256": "391fd804e6817b97c4628a8e9992f83f8d1b388f3552a55b241c33b00486af51",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 366,
+        "height": 366,
+        "sha256": "391fd804e6817b97c4628a8e9992f83f8d1b388f3552a55b241c33b00486af51",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-9",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "module_px_size": 1
+      },
+      "file": false,
+      "image": {
+        "width": 65,
+        "height": 65,
+        "sha256": "f9cb3614742f4247b243c27557730826fdf5f1a72912e83b359ec1f2b25b9e92",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 65,
+        "height": 65,
+        "sha256": "f9cb3614742f4247b243c27557730826fdf5f1a72912e83b359ec1f2b25b9e92",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-10",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "module_px_size": 3,
+        "border_modules": 2
+      },
+      "file": false,
+      "image": {
+        "width": 183,
+        "height": 183,
+        "sha256": "f22c342b000a5aad55b016264708d9bbea3eb29bc5c9a23d24206ea1c144138d",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 183,
+        "height": 183,
+        "sha256": "f22c342b000a5aad55b016264708d9bbea3eb29bc5c9a23d24206ea1c144138d",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-11",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "border": 10
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "9016a9d09409fc7a6659f7de8ea9b280c22880931331c52b92f003c303c0004f",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "9016a9d09409fc7a6659f7de8ea9b280c22880931331c52b92f003c303c0004f",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-12",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "red"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "46ed28764c2082b15a5ff908125ac003caec515ba29444c7e2f4cdb220e6fd3e",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "46ed28764c2082b15a5ff908125ac003caec515ba29444c7e2f4cdb220e6fd3e",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-13",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "#ff0"
+        },
+        "color": {
+          "str": "0x112233"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "efaa4b44ec6d0fd1353e12a8468fa6e39c63c7f5fffbe524a787564b3d18e2d3",
+        "colors": [
+          "112233ff",
+          "ffff00ff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "efaa4b44ec6d0fd1353e12a8468fa6e39c63c7f5fffbe524a787564b3d18e2d3",
+        "colors": [
+          "112233ff",
+          "ffff00ff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-14",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "000"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "534e70b9b9525ca7422422ce8026e21377c75a723900938c624f330074356c3b",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "534e70b9b9525ca7422422ce8026e21377c75a723900938c624f330074356c3b",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-15",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "123456"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "815b521a716757bae37c12da4e76f638c835d2a55492c9405f0db5ec9c76173d",
+        "colors": [
+          "0001e240",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "815b521a716757bae37c12da4e76f638c835d2a55492c9405f0db5ec9c76173d",
+        "colors": [
+          "0001e240",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-16",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "fff"
+        },
+        "fill": {
+          "str": "000"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "a5f5e85d243395bf2c9eec60281019e4c9f6a7489146c41442687e264b60f54a",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "a5f5e85d243395bf2c9eec60281019e4c9f6a7489146c41442687e264b60f54a",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-17",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "Light Blue @ 0.5"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "e2f8dc575e12122e159e1af58c699bd64a7e23c0f0410ff7da0dde048c3197fd",
+        "colors": [
+          "add8e680",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "e2f8dc575e12122e159e1af58c699bd64a7e23c0f0410ff7da0dde048c3197fd",
+        "colors": [
+          "add8e680",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-18",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "dark_slate_gray"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "9ac576e8c2db3899e4f551129cce20003fc3e6c318f7cd094c87dc269e9e72ae",
+        "colors": [
+          "2f4f4fff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "9ac576e8c2db3899e4f551129cce20003fc3e6c318f7cd094c87dc269e9e72ae",
+        "colors": [
+          "2f4f4fff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-19",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "#abcdef80"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "e6d13eeb0d11dd92871a57d74dcbfacbd1ac17eeaf3cc4175851b7168b0dfd6c",
+        "colors": [
+          "abcdef80",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "e6d13eeb0d11dd92871a57d74dcbfacbd1ac17eeaf3cc4175851b7168b0dfd6c",
+        "colors": [
+          "abcdef80",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-20",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "str": "red"
+            },
+            {
+              "int": 128
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "63110d17d475abfafad77b398b2627e3d8775178ae7c4527f2ec374a9e8fd634",
+        "colors": [
+          "ff000080",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "63110d17d475abfafad77b398b2627e3d8775178ae7c4527f2ec374a9e8fd634",
+        "colors": [
+          "ff000080",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-21",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "int": 10
+            },
+            {
+              "int": 20
+            },
+            {
+              "int": 30
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "decb84caf49caac315891f8c9d14ce200e74c708eb98382c05f6c5159adb5b8d",
+        "colors": [
+          "0a141eff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "decb84caf49caac315891f8c9d14ce200e74c708eb98382c05f6c5159adb5b8d",
+        "colors": [
+          "0a141eff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-22",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "int": 10
+            },
+            {
+              "int": 20
+            },
+            {
+              "int": 30
+            },
+            {
+              "int": 40
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "f31de661d55691197645754e1c6df4297debf7584c53afa982c86ce0e4fced5a",
+        "colors": [
+          "0a141e28",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "f31de661d55691197645754e1c6df4297debf7584c53afa982c86ce0e4fced5a",
+        "colors": [
+          "0a141e28",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-23",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "int": 305420031
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "bbebb77cf52c9dd3989722a7ee326d5d5adf663b9984c7dd4f88d8a98e6681e7",
+        "colors": [
+          "123456ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "bbebb77cf52c9dd3989722a7ee326d5d5adf663b9984c7dd4f88d8a98e6681e7",
+        "colors": [
+          "123456ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-24",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "fill": {
+          "array": [
+            {
+              "str": "#0f0"
+            },
+            {
+              "int": 0
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "12fe2663962b46bb928962f4d7c85cd2d4b7f7c59769483438ad4745b90d3782",
+        "colors": [
+          "000000ff",
+          "00ff0000"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "12fe2663962b46bb928962f4d7c85cd2d4b7f7c59769483438ad4745b90d3782",
+        "colors": [
+          "000000ff",
+          "00ff0000"
+        ]
+      }
+    },
+    {
+      "id": "png-2-25",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 120,
+        "color": {
+          "str": "navy"
+        },
+        "fill": {
+          "str": "ivory"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "73207abd94f3c463f993f5ac85b9a4209526a81f206a3e25be5fb86630dc5c00",
+        "colors": [
+          "000080ff",
+          "fffff0ff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "73207abd94f3c463f993f5ac85b9a4209526a81f206a3e25be5fb86630dc5c00",
+        "colors": [
+          "000080ff",
+          "fffff0ff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-26",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "resize_exactly_to": 300
+      },
+      "file": false,
+      "image": {
+        "width": 300,
+        "height": 300,
+        "sha256": "996d04869b8af2a34bbb3ac48365c27da2427a2894482eeb288c976328bbda10",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 300,
+        "height": 300,
+        "sha256": "996d04869b8af2a34bbb3ac48365c27da2427a2894482eeb288c976328bbda10",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-27",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 50,
+        "height": 50,
+        "sha256": "9bbb978772dc408dc973117f45b7917bafe17c3309fd1cc9e73216231152b5c1",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 50,
+        "height": 50,
+        "sha256": "9bbb978772dc408dc973117f45b7917bafe17c3309fd1cc9e73216231152b5c1",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-28",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "resize_exactly_to": 174
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "71a357b62f65836cbaad83d6ca951b76432110dc2184449271c0b1e3da7bf979",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "71a357b62f65836cbaad83d6ca951b76432110dc2184449271c0b1e3da7bf979",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-29",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "resize_gte_to": 200
+      },
+      "file": false,
+      "image": {
+        "width": 260,
+        "height": 260,
+        "sha256": "253d0fc33177f66b984a08ba042e227797af965697e8cd4fedc82bf864b9a9bf",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 260,
+        "height": 260,
+        "sha256": "253d0fc33177f66b984a08ba042e227797af965697e8cd4fedc82bf864b9a9bf",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-30",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "resize_gte_to": 0
+      },
+      "file": false,
+      "image": {
+        "width": 0,
+        "height": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "colors": [
+
+        ]
+      },
+      "to_s": null
+    },
+    {
+      "id": "png-2-31",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "resize_gte_to": 200,
+        "resize_exactly_to": 99
+      },
+      "file": false,
+      "image": {
+        "width": 99,
+        "height": 99,
+        "sha256": "611a2cb792bdcf10c903b4573b1c4bf466c0b11e6c3776daffb745fede61fdfe",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 99,
+        "height": 99,
+        "sha256": "611a2cb792bdcf10c903b4573b1c4bf466c0b11e6c3776daffb745fede61fdfe",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-32",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "size": 120,
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "6614aa2d7e3de6228ca6ff91c94789d06f0dcbb5cb09f589a1b110a8468bed51",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "6614aa2d7e3de6228ca6ff91c94789d06f0dcbb5cb09f589a1b110a8468bed51",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-2-33",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "resize_exactly_to": 0
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "divided by 0"
+      }
+    },
+    {
+      "id": "png-2-34",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "nope"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Unknown color name nope!"
+      }
+    },
+    {
+      "id": "png-2-35",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "#12"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"#12\"!"
+      }
+    },
+    {
+      "id": "png-2-36",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "transparent"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Unknown color name transparent!"
+      }
+    },
+    {
+      "id": "png-2-37",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "color": {
+          "str": ""
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"\"!"
+      }
+    },
+    {
+      "id": "png-2-38",
+      "input": {
+        "data": {
+          "hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "options": {
+          "level": "q"
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "nope1"
+        },
+        "color": {
+          "str": "nope2"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"nope1\"!"
+      }
+    },
+    {
+      "id": "png-3-0",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "ced0c1ef127ae5396e08f7647495ed27c98e32b7d7b5f10029dedc88de4e1450",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "ced0c1ef127ae5396e08f7647495ed27c98e32b7d7b5f10029dedc88de4e1450",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-1",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 120
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "ced0c1ef127ae5396e08f7647495ed27c98e32b7d7b5f10029dedc88de4e1450",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "ced0c1ef127ae5396e08f7647495ed27c98e32b7d7b5f10029dedc88de4e1450",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-2",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 300
+      },
+      "file": false,
+      "image": {
+        "width": 300,
+        "height": 300,
+        "sha256": "c64533c7143727e924280cb2663102e9371703d52c51073eb5b71d38056680d9",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 300,
+        "height": 300,
+        "sha256": "c64533c7143727e924280cb2663102e9371703d52c51073eb5b71d38056680d9",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-3",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 57
+      },
+      "file": false,
+      "image": {
+        "width": 57,
+        "height": 57,
+        "sha256": "ec7392a8978200d9490b503a279d2062c5ea9f5d3794bce4487c7242e2340b93",
+        "colors": [
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 57,
+        "height": 57,
+        "sha256": "ec7392a8978200d9490b503a279d2062c5ea9f5d3794bce4487c7242e2340b93",
+        "colors": [
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-4",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 10
+      },
+      "file": false,
+      "image": {
+        "width": 10,
+        "height": 10,
+        "sha256": "c323c96b39b5155a4788a606c6fc05571befd551e693af4ec6b7f369cc42a834",
+        "colors": [
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 10,
+        "height": 10,
+        "sha256": "c323c96b39b5155a4788a606c6fc05571befd551e693af4ec6b7f369cc42a834",
+        "colors": [
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-5",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 0
+      },
+      "file": false,
+      "image": {
+        "width": 0,
+        "height": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "colors": [
+
+        ]
+      },
+      "to_s": null
+    },
+    {
+      "id": "png-3-6",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 200,
+        "border_modules": 0
+      },
+      "file": false,
+      "image": {
+        "width": 200,
+        "height": 200,
+        "sha256": "0e5bba6ec8aac27266f1571a9f418bef8e58fcfadc1d7f6dc95b728e5f172371",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 200,
+        "height": 200,
+        "sha256": "0e5bba6ec8aac27266f1571a9f418bef8e58fcfadc1d7f6dc95b728e5f172371",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-7",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 120,
+        "border_modules": 1
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "ba71b3f84737cf77662b66a9d60552abdce2e70fa1b87a6200b281771cd9d33b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "ba71b3f84737cf77662b66a9d60552abdce2e70fa1b87a6200b281771cd9d33b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-8",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "border_modules": 2
+      },
+      "file": false,
+      "image": {
+        "width": 366,
+        "height": 366,
+        "sha256": "168450c0a1e354146038946acbb1e2ba0509d47fdab28da9586525e0169ef3e7",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 366,
+        "height": 366,
+        "sha256": "168450c0a1e354146038946acbb1e2ba0509d47fdab28da9586525e0169ef3e7",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-9",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "module_px_size": 1
+      },
+      "file": false,
+      "image": {
+        "width": 65,
+        "height": 65,
+        "sha256": "2ac426186157c1b2dab352bab1f09b92188db7aace3c603b2ba56f1c6cf3c053",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 65,
+        "height": 65,
+        "sha256": "2ac426186157c1b2dab352bab1f09b92188db7aace3c603b2ba56f1c6cf3c053",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-10",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "module_px_size": 3,
+        "border_modules": 2
+      },
+      "file": false,
+      "image": {
+        "width": 183,
+        "height": 183,
+        "sha256": "868b4cd2aa2b5eea9b3765a62982ae8cbbfa24487e596f4c3d23048a1a6f20c6",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 183,
+        "height": 183,
+        "sha256": "868b4cd2aa2b5eea9b3765a62982ae8cbbfa24487e596f4c3d23048a1a6f20c6",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-11",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "border": 10
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "9773b443f4a86b8c2cff3c1de1f7def5aebaab1a3718378869b4c1e3a0c38411",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "9773b443f4a86b8c2cff3c1de1f7def5aebaab1a3718378869b4c1e3a0c38411",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-12",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "red"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "be668bb1544eaa1fc2cfc608b717891c4a971ca22b367b60d79285c92069ab45",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "be668bb1544eaa1fc2cfc608b717891c4a971ca22b367b60d79285c92069ab45",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-13",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "#ff0"
+        },
+        "color": {
+          "str": "0x112233"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "f8c1cf8504245adda0738b04af084be3c46c94eed279af35459cba2a92ca14b0",
+        "colors": [
+          "112233ff",
+          "ffff00ff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "f8c1cf8504245adda0738b04af084be3c46c94eed279af35459cba2a92ca14b0",
+        "colors": [
+          "112233ff",
+          "ffff00ff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-14",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "000"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "9c5973d8fc46dd585161919f41d080b9ed8291e48709f07883389ac46de90767",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "9c5973d8fc46dd585161919f41d080b9ed8291e48709f07883389ac46de90767",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-15",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "123456"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "e788c3c78c144932112953de49af6416ef7ae081edd78d3420f06380b1f960d8",
+        "colors": [
+          "0001e240",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "e788c3c78c144932112953de49af6416ef7ae081edd78d3420f06380b1f960d8",
+        "colors": [
+          "0001e240",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-16",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "fff"
+        },
+        "fill": {
+          "str": "000"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "91be2daa66a6ae764186b3b77f2e063eb3a2983e8c9291094ccc7fec0d9ab907",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "91be2daa66a6ae764186b3b77f2e063eb3a2983e8c9291094ccc7fec0d9ab907",
+        "colors": [
+          "00000000",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-17",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "Light Blue @ 0.5"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "d257626c15e28a929838d683925c338133dc8e0d183697a07ec733075d776b10",
+        "colors": [
+          "add8e680",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "d257626c15e28a929838d683925c338133dc8e0d183697a07ec733075d776b10",
+        "colors": [
+          "add8e680",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-18",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "dark_slate_gray"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "a857d59f607285b7f6b0e924a4eb601f4ea375f1e4ae0e2b2181e6381d34d56f",
+        "colors": [
+          "2f4f4fff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "a857d59f607285b7f6b0e924a4eb601f4ea375f1e4ae0e2b2181e6381d34d56f",
+        "colors": [
+          "2f4f4fff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-19",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "#abcdef80"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "8c527141afdfae258bc5c9bdfe65b3d9e86612c9bf59ef8060aaf112881d6110",
+        "colors": [
+          "abcdef80",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "8c527141afdfae258bc5c9bdfe65b3d9e86612c9bf59ef8060aaf112881d6110",
+        "colors": [
+          "abcdef80",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-20",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "str": "red"
+            },
+            {
+              "int": 128
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "5eb39e46ff295af5c05132ed9e1a23adc2f06c41a228cb9cb552b1b0e00b3041",
+        "colors": [
+          "ff000080",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "5eb39e46ff295af5c05132ed9e1a23adc2f06c41a228cb9cb552b1b0e00b3041",
+        "colors": [
+          "ff000080",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-21",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "int": 10
+            },
+            {
+              "int": 20
+            },
+            {
+              "int": 30
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "89771c8b6980503ac1d55ade1b68810327567cf27c445148ca954504319b1ac1",
+        "colors": [
+          "0a141eff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "89771c8b6980503ac1d55ade1b68810327567cf27c445148ca954504319b1ac1",
+        "colors": [
+          "0a141eff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-22",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "int": 10
+            },
+            {
+              "int": 20
+            },
+            {
+              "int": 30
+            },
+            {
+              "int": 40
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "a6156999bea882face1a9a2970db7c58c6d9ad0f986beaf408adbb3487b031d3",
+        "colors": [
+          "0a141e28",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "a6156999bea882face1a9a2970db7c58c6d9ad0f986beaf408adbb3487b031d3",
+        "colors": [
+          "0a141e28",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-23",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "int": 305420031
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "1c70c61f1e673d31d3ed22fe8440f46881e46458b401f04857f7327f8de2271a",
+        "colors": [
+          "123456ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "1c70c61f1e673d31d3ed22fe8440f46881e46458b401f04857f7327f8de2271a",
+        "colors": [
+          "123456ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-24",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "fill": {
+          "array": [
+            {
+              "str": "#0f0"
+            },
+            {
+              "int": 0
+            }
+          ]
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 390,
+        "height": 390,
+        "sha256": "d32686a5dda6c81535be6945aa51490d99855e34dc852b9fc4c638f8b61bd4c2",
+        "colors": [
+          "000000ff",
+          "00ff0000"
+        ]
+      },
+      "to_s": {
+        "width": 390,
+        "height": 390,
+        "sha256": "d32686a5dda6c81535be6945aa51490d99855e34dc852b9fc4c638f8b61bd4c2",
+        "colors": [
+          "000000ff",
+          "00ff0000"
+        ]
+      }
+    },
+    {
+      "id": "png-3-25",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 120,
+        "color": {
+          "str": "navy"
+        },
+        "fill": {
+          "str": "ivory"
+        }
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "337f84ff65c5e6e4ef7469f4057bdc2339e91464718740423e397d5585810968",
+        "colors": [
+          "000080ff",
+          "fffff0ff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "337f84ff65c5e6e4ef7469f4057bdc2339e91464718740423e397d5585810968",
+        "colors": [
+          "000080ff",
+          "fffff0ff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-26",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "resize_exactly_to": 300
+      },
+      "file": false,
+      "image": {
+        "width": 300,
+        "height": 300,
+        "sha256": "4e69fb978ae556a3f94cf1ef50a64cd4e258f6be48e9ac4af884c62360904cc7",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 300,
+        "height": 300,
+        "sha256": "4e69fb978ae556a3f94cf1ef50a64cd4e258f6be48e9ac4af884c62360904cc7",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-27",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 50,
+        "height": 50,
+        "sha256": "777e197d3e8e5a4e3134e7584b6ca19cf4cc3c81c0904ae1a2f8ff1e6370eb9d",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 50,
+        "height": 50,
+        "sha256": "777e197d3e8e5a4e3134e7584b6ca19cf4cc3c81c0904ae1a2f8ff1e6370eb9d",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-28",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "resize_exactly_to": 174
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "0c36fb82c3d2f550b71e276fa3cc4ccb81d40da078e31968f398da148b4943dd",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "0c36fb82c3d2f550b71e276fa3cc4ccb81d40da078e31968f398da148b4943dd",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-29",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "resize_gte_to": 200
+      },
+      "file": false,
+      "image": {
+        "width": 260,
+        "height": 260,
+        "sha256": "a64e614979c5a84266251c3508c4884cc327d9bb1f0ca360e9af87ef2faefda9",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 260,
+        "height": 260,
+        "sha256": "a64e614979c5a84266251c3508c4884cc327d9bb1f0ca360e9af87ef2faefda9",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-30",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "resize_gte_to": 0
+      },
+      "file": false,
+      "image": {
+        "width": 0,
+        "height": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "colors": [
+
+        ]
+      },
+      "to_s": null
+    },
+    {
+      "id": "png-3-31",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "resize_gte_to": 200,
+        "resize_exactly_to": 99
+      },
+      "file": false,
+      "image": {
+        "width": 99,
+        "height": 99,
+        "sha256": "e4dce0d37e0736277f421c3cb49c7c1c270382bcafae83aaf1e190b85aa36044",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 99,
+        "height": 99,
+        "sha256": "e4dce0d37e0736277f421c3cb49c7c1c270382bcafae83aaf1e190b85aa36044",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-32",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "size": 120,
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "ced0c1ef127ae5396e08f7647495ed27c98e32b7d7b5f10029dedc88de4e1450",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "ced0c1ef127ae5396e08f7647495ed27c98e32b7d7b5f10029dedc88de4e1450",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-3-33",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "resize_exactly_to": 0
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "divided by 0"
+      }
+    },
+    {
+      "id": "png-3-34",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "nope"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Unknown color name nope!"
+      }
+    },
+    {
+      "id": "png-3-35",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "#12"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"#12\"!"
+      }
+    },
+    {
+      "id": "png-3-36",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": "transparent"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Unknown color name transparent!"
+      }
+    },
+    {
+      "id": "png-3-37",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "color": {
+          "str": ""
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"\"!"
+      }
+    },
+    {
+      "id": "png-3-38",
+      "input": {
+        "data": {
+          "hex": "48454c4c4f",
+          "text": "HELLO"
+        },
+        "options": {
+          "size": 10,
+          "level": "l"
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "nope1"
+        },
+        "color": {
+          "str": "nope2"
+        }
+      },
+      "file": false,
+      "error": {
+        "kind": "Png",
+        "message": "Don't know how to create a color from \"nope1\"!"
+      }
+    },
+    {
+      "id": "png-resize-1",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 1
+      },
+      "file": false,
+      "image": {
+        "width": 1,
+        "height": 1,
+        "sha256": "e3820096cb82366b860b8a4e668453a7aaaf423af03bdf289fa308ea03a79332",
+        "colors": [
+          "000000ff"
+        ]
+      },
+      "to_s": {
+        "width": 1,
+        "height": 1,
+        "sha256": "e3820096cb82366b860b8a4e668453a7aaaf423af03bdf289fa308ea03a79332",
+        "colors": [
+          "000000ff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-2",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 2
+      },
+      "file": false,
+      "image": {
+        "width": 2,
+        "height": 2,
+        "sha256": "f87c9d21690c28c48c635261ad2844e2db1329d231c4d0233ef1113302e46830",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 2,
+        "height": 2,
+        "sha256": "f87c9d21690c28c48c635261ad2844e2db1329d231c4d0233ef1113302e46830",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-7",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 7
+      },
+      "file": false,
+      "image": {
+        "width": 7,
+        "height": 7,
+        "sha256": "1baa7551271ac8acb849ebc46ca154b1a5ddbbdf55d6cf2660b99d4b4b8179a4",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 7,
+        "height": 7,
+        "sha256": "1baa7551271ac8acb849ebc46ca154b1a5ddbbdf55d6cf2660b99d4b4b8179a4",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-21",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 21
+      },
+      "file": false,
+      "image": {
+        "width": 21,
+        "height": 21,
+        "sha256": "b74d4cfd04361e622ef9a6c3dfa615181a1932976ae77f7fee7ab7147fa9d682",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 21,
+        "height": 21,
+        "sha256": "b74d4cfd04361e622ef9a6c3dfa615181a1932976ae77f7fee7ab7147fa9d682",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-50",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 50
+      },
+      "file": false,
+      "image": {
+        "width": 50,
+        "height": 50,
+        "sha256": "f571e5ed4acc50b5ac2e7231facccf7146cdf1a5148d48ad6cc13fc14b7a0d15",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 50,
+        "height": 50,
+        "sha256": "f571e5ed4acc50b5ac2e7231facccf7146cdf1a5148d48ad6cc13fc14b7a0d15",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-100",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 100
+      },
+      "file": false,
+      "image": {
+        "width": 100,
+        "height": 100,
+        "sha256": "2d2b0fae9e0160fb6d9f4250e4220219f766a63db51b987c56ef5d20fc8e08d8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 100,
+        "height": 100,
+        "sha256": "2d2b0fae9e0160fb6d9f4250e4220219f766a63db51b987c56ef5d20fc8e08d8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-173",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 173
+      },
+      "file": false,
+      "image": {
+        "width": 173,
+        "height": 173,
+        "sha256": "f7650dc3eb25054e96df81aafed0eebff1e6cd61b9c6e95767b6686b4301d52c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 173,
+        "height": 173,
+        "sha256": "f7650dc3eb25054e96df81aafed0eebff1e6cd61b9c6e95767b6686b4301d52c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-174",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 174
+      },
+      "file": false,
+      "image": {
+        "width": 174,
+        "height": 174,
+        "sha256": "49c3b622722956aff080fa7174b3da9546474fc4189d3bf7a51248d6eec6efa1",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 174,
+        "height": 174,
+        "sha256": "49c3b622722956aff080fa7174b3da9546474fc4189d3bf7a51248d6eec6efa1",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-175",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 175
+      },
+      "file": false,
+      "image": {
+        "width": 175,
+        "height": 175,
+        "sha256": "696eaaff9f54f7d543919691fb58bd3b1030042b49c7e8df54a3db501f762710",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 175,
+        "height": 175,
+        "sha256": "696eaaff9f54f7d543919691fb58bd3b1030042b49c7e8df54a3db501f762710",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-250",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 250
+      },
+      "file": false,
+      "image": {
+        "width": 250,
+        "height": 250,
+        "sha256": "7da97bcb1775eff9e583579e8d537481bbe05cae0f1faa3a0fd5946454a84da8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 250,
+        "height": 250,
+        "sha256": "7da97bcb1775eff9e583579e8d537481bbe05cae0f1faa3a0fd5946454a84da8",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-348",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 348
+      },
+      "file": false,
+      "image": {
+        "width": 348,
+        "height": 348,
+        "sha256": "4c2466f2575dd97fdff3b1aa2d5fc6bd84fe2eb69021433077bd2899f979dc0c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 348,
+        "height": 348,
+        "sha256": "4c2466f2575dd97fdff3b1aa2d5fc6bd84fe2eb69021433077bd2899f979dc0c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-500",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 500
+      },
+      "file": false,
+      "image": {
+        "width": 500,
+        "height": 500,
+        "sha256": "9d09e709144233e361fe053e63bc124be7268174b05168e596a1b81d0d556cc0",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 500,
+        "height": 500,
+        "sha256": "9d09e709144233e361fe053e63bc124be7268174b05168e596a1b81d0d556cc0",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-resize-1000",
+      "input": {
+        "data": {
+          "hex": "6869",
+          "text": "hi"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 1000
+      },
+      "file": false,
+      "image": {
+        "width": 1000,
+        "height": 1000,
+        "sha256": "36ed97967d850a49b539486c22578cf29a06aef363d2a42a4bf9aa1f73953ba2",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 1000,
+        "height": 1000,
+        "sha256": "36ed97967d850a49b539486c22578cf29a06aef363d2a42a4bf9aa1f73953ba2",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-file-0",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+      },
+      "file": true,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "saved": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-file-1",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "size": 120
+      },
+      "file": true,
+      "image": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "saved": {
+        "width": 120,
+        "height": 120,
+        "sha256": "9398e802a968eae074e67f20bc0069dbc80fe091115b9c86d3522e75632bf61b",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-file-2",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "red"
+        }
+      },
+      "file": true,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "272ea26393e7b5852f63d8447822eee442b46edf20a66269f9a4f1854cdfeeaa",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "272ea26393e7b5852f63d8447822eee442b46edf20a66269f9a4f1854cdfeeaa",
+        "colors": [
+          "ff0000ff",
+          "ffffffff"
+        ]
+      },
+      "saved": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-file-3",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "#888"
+        }
+      },
+      "file": true,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "c726b75e7d2206a6056351354073c409bf24823ea0948abefdf6d1bfd7d89680",
+        "colors": [
+          "888888ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "c726b75e7d2206a6056351354073c409bf24823ea0948abefdf6d1bfd7d89680",
+        "colors": [
+          "888888ff",
+          "ffffffff"
+        ]
+      },
+      "saved": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9c5529261145866e8315143757000a084b7240b649484d7e8670f0344db01629",
+        "colors": [
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-file-4",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "str": "blue"
+        },
+        "fill": {
+          "str": "yellow"
+        }
+      },
+      "file": true,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "b9d11d19a443e39257868a46436c4cb7d314eced3e5356142131567736adfead",
+        "colors": [
+          "0000ffff",
+          "ffff00ff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "b9d11d19a443e39257868a46436c4cb7d314eced3e5356142131567736adfead",
+        "colors": [
+          "0000ffff",
+          "ffff00ff"
+        ]
+      },
+      "saved": {
+        "width": 222,
+        "height": 222,
+        "sha256": "6bbe351f7f7e7c3190acd6f2dfc0a1ddb0938f62f64fceac79d7dfb8ba3066bc",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-file-5",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "color": {
+          "array": [
+            {
+              "str": "red"
+            },
+            {
+              "int": 0
+            }
+          ]
+        }
+      },
+      "file": true,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "5aba1254954aed0eb691a280aaf4d247c2d889061892e851331eee516d26a33e",
+        "colors": [
+          "ff000000",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "5aba1254954aed0eb691a280aaf4d247c2d889061892e851331eee516d26a33e",
+        "colors": [
+          "ff000000",
+          "ffffffff"
+        ]
+      },
+      "saved": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9780b05766fbee366b2b95d2baad1464f4a46c8bc51980f7dfbc8c47e9e90e4c",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    },
+    {
+      "id": "png-file-6",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "fill": {
+          "str": "000"
+        }
+      },
+      "file": true,
+      "image": {
+        "width": 222,
+        "height": 222,
+        "sha256": "7fc85d4f9345b44b43d45776d5d4214adebd6f802a3e630402e1ae9cb8661b1c",
+        "colors": [
+          "00000000",
+          "000000ff"
+        ]
+      },
+      "to_s": {
+        "width": 222,
+        "height": 222,
+        "sha256": "7fc85d4f9345b44b43d45776d5d4214adebd6f802a3e630402e1ae9cb8661b1c",
+        "colors": [
+          "00000000",
+          "000000ff"
+        ]
+      },
+      "saved": {
+        "width": 222,
+        "height": 222,
+        "sha256": "9cdd19d906ad7e689dacd10a65d8171e8bf8c8f18ccc1d40f7195b57648d4eed",
+        "colors": [
+          "000000ff"
+        ]
+      }
+    },
+    {
+      "id": "png-file-7",
+      "input": {
+        "data": {
+          "hex": "68747470733a2f2f6b79616e2e636f6d",
+          "text": "https://kyan.com"
+        },
+        "options": {
+        }
+      },
+      "options": {
+        "resize_exactly_to": 77
+      },
+      "file": true,
+      "image": {
+        "width": 77,
+        "height": 77,
+        "sha256": "442222e844a386f8c20d158a18300b2ea60345e04469063d1e1a4715cecde738",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "to_s": {
+        "width": 77,
+        "height": 77,
+        "sha256": "442222e844a386f8c20d158a18300b2ea60345e04469063d1e1a4715cecde738",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      },
+      "saved": {
+        "width": 77,
+        "height": 77,
+        "sha256": "442222e844a386f8c20d158a18300b2ea60345e04469063d1e1a4715cecde738",
+        "colors": [
+          "000000ff",
+          "ffffffff"
+        ]
+      }
+    }
+  ]
+}

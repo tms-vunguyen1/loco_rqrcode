@@ -11,7 +11,7 @@
 
 **loco_rqrcode** は、QR コードを生成してさまざまな形式に描画するライブラリです。Ruby gem [rqrcode](https://github.com/whomwah/rqrcode)（rqrcode 3.2.0 / rqrcode_core 2.1.0）の非公式 Rust 移植版で、原作者とは関係ありません。
 
-rqrcode を知っていれば、この crate もすぐに使えます。メソッド名、オプション名、デフォルト値が同じで、**出力もバイト単位で同一**です。これは本物の gem から生成したフィクスチャで検証しています。[Loco](https://loco.rs) ユーザー向けに作りましたが、どの Rust プロジェクトでも使えます。
+rqrcode を知っていれば、この crate もすぐに使えます。メソッド名、オプション名、デフォルト値が同じで、**出力もバイト単位で同一**です（PNG は画像がピクセル単位で同一）。これは本物の gem から生成したフィクスチャで検証しています。[Loco](https://loco.rs) ユーザー向けに作りましたが、どの Rust プロジェクトでも使えます。
 
 https://github.com/user-attachments/assets/beb228dd-481c-4c4f-b192-9cd9ba20d039
 
@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/beb228dd-481c-4c4f-b192-9cd9ba20d039
 
 ```toml
 [dependencies]
-loco_rqrcode = "0.1"
+loco_rqrcode = "0.2"
 ```
 
 または次を実行します：
@@ -251,11 +251,93 @@ quiet_zone_size - 周囲の余白（モジュール数）
 
 ### `as_png`
 
-まだ対応していません。0.2 で予定しており、gem とピクセル単位で一致させます。
+`Png` を返します。rqrcode が返す `ChunkyPNG::Image` の移植で、メモリ上の画像です。ピクセルを読む（`width()`、`height()`、`pixels()`、`get_pixel(x, y)`）、`to_s()` / `to_blob()` でエンコードする、`save(path)` で保存する、のいずれもできます。デフォルトで有効な `png` フィーチャーが必要です。
+
+```text
+オプション：
+
+fill  - 背景色（デフォルト "white"）
+color - 前景色（デフォルト "black"）
+file  - このパスにも保存する。rqrcode と同じく 1 ビットのグレースケール
+compression - `file` で使う Zlib の圧縮レベル 0..=9
+              （デフォルト 6）
+
+サイズの決め方は 2 種類あります。
+
+* オリジナル：ぼやけて読み取りにくい画像になることがある
+* Google Chart API 風：指定した画像サイズに収まるようにモジュールサイズを決める
+
+オプションなし、または size を指定したときは Google 風が使われます。
+
+*Google 風*
+
+size            - PNG 全体のサイズ（ピクセル）。収まるようにモジュールサイズを計算する
+                  （デフォルト 120）
+border_modules  - モジュールの周りの白い余白の幅（モジュール数）
+                  （デフォルト 4）
+
+-- QR コードのクワイエットゾーンを理解していない限り border_modules は変更しないこと --
+
+*オリジナル*
+
+module_px_size    - 1 モジュールのピクセル数
+                    （デフォルト 6）
+border_modules    - 余白の幅（モジュール数）
+                    （デフォルト 4）
+resize_gte_to     - 画像がこのピクセル数以上になるよう module_px_size を決める
+resize_exactly_to - 完成した画像をちょうどこのピクセル数にリサイズする
+                    （ChunkyPNG と同じ最近傍法）
+```
+
+例
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qrcode = QRCode::new("http://github.com/", kw! {})?;
+
+    // NOTE: showing with default options specified explicitly
+    let png = qrcode.as_png(kw! {
+        border_modules: 4,
+        color: "black",
+        fill: "white",
+        module_px_size: 6,
+        size: 120,
+    })?;
+
+    assert_eq!((png.width(), png.height()), (120, 120));
+    std::fs::write(std::env::temp_dir().join("github-qrcode.png"), png.to_s()).unwrap();
+    Ok(())
+}
+```
+
+![github の URL の QR コード](https://raw.githubusercontent.com/tms-vunguyen1/loco_rqrcode/main/assets/github-qrcode.png)
+
+色は ChunkyPNG のルールに従い、次のように書きます：
+
+```rust
+use loco_rqrcode::{QRCode, kw};
+
+fn main() -> Result<(), loco_rqrcode::Error> {
+    let qr = QRCode::new("http://github.com/", kw! {})?;
+    qr.as_png(kw! {color: "red"})?;                // "red", "Light Blue @ 0.5"
+    qr.as_png(kw! {color: "#fc0000"})?;            // "#fc0000", "fc0", "#fc000080"
+    qr.as_png(kw! {color: 0xfc0000ffu32})?;        // 0xfc0000ff
+    qr.as_png(kw! {color: ("red", 128)})?;         // ["red", 128]
+    qr.as_png(kw! {color: (252, 0, 0)})?;          // [252, 0, 0]
+    qr.as_png(kw! {fill: (255, 255, 255, 0)})?;    // [255, 255, 255, 0]
+    Ok(())
+}
+```
+
+ChunkyPNG と同じく、数字だけの文字列は 10 進の整数です。`"000"` は `#000` ではなく `0`（透明な黒）になります。黒にするには `"#000"` と書いてください。
+
+`to_s()` と `save()` は可逆の PNG を書き出します。画像が白黒だけなら 1 ビットのグレースケール、そうでなければ 8 ビットの RGBA です。ChunkyPNG は別のエンコード（インデックスカラーなど）を選ぶことがありますが、ピクセルは同じです。`file` は rqrcode と同じく色に関係なく 1 ビットのグレースケールで書くため、明るい色は白になることがあります。色を残すには `png.save(path)` を使ってください。
 
 ## エラー
 
-rqrcode が例外を投げる場面では、loco_rqrcode は同じメッセージの `Err` を返します。2 つのバリアントは gem の 2 つの例外クラスに対応します。
+rqrcode が例外を投げる場面では、loco_rqrcode は同じメッセージの `Err` を返します。`Error` は `#[non_exhaustive]` なので、`match` には `_` のアームが必要です。
 
 ```rust
 use loco_rqrcode::{Error, Mode, QRCode, kw};
@@ -263,7 +345,7 @@ use loco_rqrcode::{Error, Mode, QRCode, kw};
 fn main() {
     match QRCode::new("abc", kw! {mode: Mode::Number}) {
         Err(Error::Argument(message)) => assert_eq!(message, "Not a numeric string `abc`"),
-        Err(Error::RunTime(message)) => panic!("unexpected: {message}"),
+        Err(other) => panic!("unexpected: {other}"),
         Ok(_) => panic!("expected an error"),
     }
 
@@ -277,6 +359,7 @@ fn main() {
 |---|---|
 | `RQRCodeCore::QRCodeArgumentError` | `Error::Argument(message)` |
 | `RQRCodeCore::QRCodeRunTimeError` | `Error::RunTime(message)` |
+| `as_png` の `ArgumentError`（未知の色）、`ZeroDivisionError`（`resize_exactly_to: 0`） | `Error::Png(message)` |
 
 ## Ruby → Rust
 
@@ -318,7 +401,7 @@ pub fn routes() -> Routes {
 
 ## 互換性
 
-以下のケースはすべて本物の gem（Ruby 3.2.1、rqrcode 3.2.0、rqrcode_core 2.1.0）を実行して生成したもので、Rust の出力はバイト単位で一致しなければなりません。生成スクリプトはタグ [`ruby-fixtures-3.2.0`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0/fixtures/ruby) に残してあります。
+以下のケースはすべて本物の gem（Ruby 3.2.1、rqrcode 3.2.0、rqrcode_core 2.1.0）を実行して生成したもので、Rust の出力はバイト単位で一致しなければなりません（PNG ファイルはデコード後のピクセルが一致）。生成スクリプトはタグ [`ruby-fixtures-3.2.0-png`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0-png/fixtures/ruby) に残してあります。
 
 | 機能 | ケース数 | 一致率 |
 |---|---|---|
@@ -328,10 +411,13 @@ pub fn routes() -> Routes {
 | `as_ansi` | 71 | 100% |
 | `as_html` | 8 | 100% |
 | `as_svg` (rect and path) | 228 | 100% |
+| `as_png` (image, `to_s`, `file`) | 187 | 100% |
+
+`as_png` では、画像そのもの（サイズとすべてのピクセル）を完全に比較し、書き出した PNG（`to_s` と `file`）をデコードしたピクセルが gem のものと一致することも確認しています。
 
 40 バージョン × 4 レベルの組み合わせ、または 8 つのマスクパターンのどれかがフィクスチャに欠けていても、テストは失敗します。
 
-gem 自身のテストスイートの呼び出しはすべて再現しています。例外は Rust では書けない rqrcode_core の 30 件で、未知のレベル（`level: :a` など）が 23 件、文字列でもセグメント配列でもないデータが 7 件です（[Ruby との違い](#ruby-との違い)を参照）。rqrcode の spec からは 1 件も除外していません。
+gem 自身のテストスイートの呼び出しはすべて再現しています。例外は Rust では書けない rqrcode_core の 30 件で、未知のレベル（`level: :a` など）が 23 件、文字列でもセグメント配列でもないデータが 7 件です（[Ruby との違い](#ruby-との違い)を参照）。rqrcode の spec からは `as_png` の呼び出しを 1 件だけ除外しました。`file` に 8 ビットのトゥルーカラー、インターレースでの出力を求めるもので、簡略化した PNG エンコーダーでは対応していません。
 
 ## ベンチマーク
 
@@ -374,7 +460,11 @@ cd benches/ruby && bundle install && bundle exec ruby bench.rb
 | number/alphanumeric モードで非 UTF-8 データを渡したときのエラーメッセージは生のバイトを含む | 不正なバイトは U+FFFD で表示 | Rust の文字列は UTF-8 |
 | `as_svg` の `offset`/`offset_x`/`offset_y` は `.to_i` を通る（文字列や小数は切り捨て）、`module_size: 1.5` は `width="31.5"` になり、`module_size: "5"` は `TypeError` | 整数のみ | 型付きオプション |
 | `inspect`、非推奨の `dark?` | 移植していない | `inspect` はオブジェクトのアドレスを出力する |
-| `as_png` | 未対応（0.2 で予定、ピクセル単位で一致させる） | |
+| `as_png` の色 `[r, g, b]`、`[r, g, b, a]`、`["red", 128]` | `(r, g, b)`、`(r, g, b, a)`、`("red", 128)` | 配列の代わりにタプル |
+| `file` 用の `as_png(color_mode:, bit_depth:, interlace:)` | 使えない。`file` は常に 1 ビットのグレースケール（gem のデフォルト） | PNG エンコーダーを簡略化したため。色を残すには `png.save(path)` |
+| `png.to_s` は最小のエンコード（グレースケール、インデックス、RGB など）を選ぶ | 白黒なら 1 ビットのグレースケール、それ以外は 8 ビットの RGBA | ピクセルは同じ、ファイルは大きくなることがある |
+| 255 を超える色成分や 32 ビットを超える数字の文字列は、32 ビットに収まらないピクセルになる | `Error::Png` | ピクセルは `u32` |
+| ピクセル数がオーバーフローする、または確保できない `as_png` のサイズ（例：`size: 2**40`）でも画像を作ろうとする | `Error::Png("PNG size is too large")`（gem にないメッセージ） | Rust は panic しない |
 
 ## API ドキュメント
 

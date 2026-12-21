@@ -23,3 +23,5 @@ jobs:
       - run: cargo clippy --all-targets -- -D warnings
         if: matrix.toolchain == 'stable'
       - run: cargo test
+      # The core without the default `png` feature: no dependencies at all.
+      - run: cargo test --no-default-features --lib --tests

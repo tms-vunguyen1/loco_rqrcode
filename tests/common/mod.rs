@@ -78,6 +78,9 @@ pub fn expected_error(c: &Value) -> Error {
     let msg = c["error"]["message"].as_str().unwrap().to_string();
     match c["error"]["kind"].as_str().unwrap() {
         "Argument" => Error::Argument(msg),
-        _ => Error::RunTime(msg),
+        "RunTime" => Error::RunTime(msg),
+        #[cfg(feature = "png")]
+        "Png" => Error::Png(msg),
+        kind => panic!("unknown error kind {kind}"),
     }
 }
