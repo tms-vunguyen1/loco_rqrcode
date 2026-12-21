@@ -75,6 +75,10 @@ fn fidelity_tables_match_fixture_counts() {
         ("`as_ansi`", count(render, Some("as_ansi"))),
         ("`as_html`", count(render, Some("as_html"))),
         ("`as_svg` (rect and path)", count(render, Some("as_svg"))),
+        (
+            "`as_png` (image, `to_s`, `file`)",
+            count(&["png", "png_upstream"], None),
+        ),
     ];
     let readmes = [
         ("README.md", include_str!("../README.md")),
