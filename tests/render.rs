@@ -241,7 +241,7 @@ fn renderer_output_snapshot() {
             q.as_svg(kw! {use_path: true, module_size: 3, offset_x: 5, offset_y: 6, fill: "eee", color: sym("blue")}),
             q.as_svg(kw! {viewbox: true, standalone: false, offset: -4}),
         ] {
-            h.update(out.len().to_le_bytes());
+            h.update((out.len() as u64).to_le_bytes());
             h.update(out.as_bytes());
         }
     }

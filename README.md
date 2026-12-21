@@ -15,7 +15,7 @@ build a code with `QRCode::new`, then call the renderer you need, passing only t
 options you want to change.
 
 Built with [Loco](https://loco.rs) apps in mind, it works in any Rust project. The
-core has no dependencies; PNG support adds one (`miniz_oxide`). Inspired by the
+core has no dependencies; PNG support adds `miniz_oxide`. Inspired by the
 [rqrcode](https://github.com/whomwah/rqrcode) Ruby gem.
 
 ## Installing
@@ -33,7 +33,7 @@ or run:
 cargo add loco_rqrcode
 ```
 
-To leave out PNG support and its dependency:
+To leave out PNG support and its dependencies:
 
 ```toml
 [dependencies]
@@ -359,8 +359,9 @@ quiet_zone_size - Padding around the edge, in modules
 
 ## Errors
 
-Every fallible call returns `Result<_, loco_rqrcode::Error>`: invalid input gives an
-error rather than a panic.
+`QRCode::new`, `checked` and `as_png` return `Result<_, loco_rqrcode::Error>`:
+invalid input to them gives an error rather than a panic. The text, ANSI, HTML and
+SVG renderers return a `String`.
 
 | Variant | When |
 |---|---|

@@ -11,7 +11,7 @@
 
 **loco_rqrcode** は、QR コードを生成し、SVG、PNG、HTML、ANSI ターミナル出力、プレーンテキストとして描画する Rust ライブラリです。API は小さく、オプションで指定します。`QRCode::new` でコードを作り、必要なレンダラーを呼び、変更したいオプションだけを渡します。
 
-[Loco](https://loco.rs) のアプリを想定して作りましたが、どの Rust プロジェクトでも使えます。コアは依存関係なしで、PNG 対応を有効にすると 1 つ（`miniz_oxide`）加わります。Ruby gem [rqrcode](https://github.com/whomwah/rqrcode) に着想を得ています。
+[Loco](https://loco.rs) のアプリを想定して作りましたが、どの Rust プロジェクトでも使えます。コアは依存関係なしで、PNG 対応を有効にすると `miniz_oxide` が加わります。Ruby gem [rqrcode](https://github.com/whomwah/rqrcode) に着想を得ています。
 
 ## インストール
 
@@ -340,7 +340,7 @@ quiet_zone_size - 周囲の余白（モジュール数）
 
 ## エラー
 
-失敗しうる呼び出しはすべて `Result<_, loco_rqrcode::Error>` を返します。不正な入力は panic ではなくエラーになります。
+`QRCode::new`、`checked`、`as_png` は `Result<_, loco_rqrcode::Error>` を返し、これらへの不正な入力は panic ではなくエラーになります。テキスト、ANSI、HTML、SVG のレンダラーは `String` を返します。
 
 | バリアント | 発生する場面 |
 |---|---|

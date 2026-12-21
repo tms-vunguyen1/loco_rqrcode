@@ -11,7 +11,7 @@
 
 **loco_rqrcode** là thư viện Rust để tạo mã QR và xuất ra SVG, PNG, HTML, terminal ANSI hoặc văn bản thuần. API gọn, dùng option: tạo mã bằng `QRCode::new`, gọi renderer cần dùng, và chỉ truyền những option muốn đổi.
 
-Crate được làm với các app [Loco](https://loco.rs) làm mục tiêu, nhưng dùng được trong mọi project Rust. Phần lõi không có dependency nào; bật hỗ trợ PNG thì thêm một (`miniz_oxide`). Lấy cảm hứng từ gem Ruby [rqrcode](https://github.com/whomwah/rqrcode).
+Crate được làm với các app [Loco](https://loco.rs) làm mục tiêu, nhưng dùng được trong mọi project Rust. Phần lõi không có dependency nào; bật hỗ trợ PNG thì thêm `miniz_oxide`. Lấy cảm hứng từ gem Ruby [rqrcode](https://github.com/whomwah/rqrcode).
 
 ## Cài đặt
 
@@ -28,7 +28,7 @@ hoặc chạy:
 cargo add loco_rqrcode
 ```
 
-Muốn bỏ hỗ trợ PNG và dependency của nó:
+Muốn bỏ hỗ trợ PNG và các dependency của nó:
 
 ```toml
 [dependencies]
@@ -341,7 +341,7 @@ quiet_zone_size - Khoảng đệm quanh mã, tính bằng số module
 
 ## Xử lý lỗi
 
-Mọi lời gọi có thể thất bại đều trả về `Result<_, loco_rqrcode::Error>`: đầu vào không hợp lệ cho ra lỗi chứ không panic.
+`QRCode::new`, `checked` và `as_png` trả về `Result<_, loco_rqrcode::Error>`: đầu vào không hợp lệ cho các hàm này ra lỗi chứ không panic. Các renderer văn bản, ANSI, HTML và SVG trả về `String`.
 
 | Variant | Khi nào |
 |---|---|
