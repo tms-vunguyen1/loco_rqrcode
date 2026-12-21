@@ -11,7 +11,7 @@
 
 **loco_rqrcode** は、QR コードを生成してさまざまな形式に描画するライブラリです。Ruby gem [rqrcode](https://github.com/whomwah/rqrcode)（rqrcode 3.2.0 / rqrcode_core 2.1.0）の非公式 Rust 移植版で、原作者とは関係ありません。
 
-rqrcode を知っていれば、この crate もすぐに使えます。メソッド名、オプション名、デフォルト値が同じで、**出力もバイト単位で同一**です。これは本物の gem から生成したフィクスチャで検証しています。[Loco](https://loco.rs) ユーザー向けに作りましたが、どの Rust プロジェクトでも使えます。
+rqrcode を知っていれば、この crate もすぐに使えます。メソッド名、オプション名、デフォルト値が同じで、**出力もバイト単位で同一**です（PNG は画像がピクセル単位で同一）。これは本物の gem から生成したフィクスチャで検証しています。[Loco](https://loco.rs) ユーザー向けに作りましたが、どの Rust プロジェクトでも使えます。
 
 https://github.com/user-attachments/assets/beb228dd-481c-4c4f-b192-9cd9ba20d039
 
@@ -401,7 +401,7 @@ pub fn routes() -> Routes {
 
 ## 互換性
 
-以下のケースはすべて本物の gem（Ruby 3.2.1、rqrcode 3.2.0、rqrcode_core 2.1.0）を実行して生成したもので、Rust の出力はバイト単位で一致しなければなりません。生成スクリプトはタグ [`ruby-fixtures-3.2.0-png`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0-png/fixtures/ruby) に残してあります。
+以下のケースはすべて本物の gem（Ruby 3.2.1、rqrcode 3.2.0、rqrcode_core 2.1.0）を実行して生成したもので、Rust の出力はバイト単位で一致しなければなりません（PNG ファイルはデコード後のピクセルが一致）。生成スクリプトはタグ [`ruby-fixtures-3.2.0-png`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0-png/fixtures/ruby) に残してあります。
 
 | 機能 | ケース数 | 一致率 |
 |---|---|---|
@@ -417,7 +417,7 @@ pub fn routes() -> Routes {
 
 40 バージョン × 4 レベルの組み合わせ、または 8 つのマスクパターンのどれかがフィクスチャに欠けていても、テストは失敗します。
 
-gem 自身のテストスイートの呼び出しはすべて再現しています。例外は Rust では書けない rqrcode_core の 30 件で、未知のレベル（`level: :a` など）が 23 件、文字列でもセグメント配列でもないデータが 7 件です（[Ruby との違い](#ruby-との違い)を参照）。rqrcode の spec からは 1 件も除外していません。
+gem 自身のテストスイートの呼び出しはすべて再現しています。例外は Rust では書けない rqrcode_core の 30 件で、未知のレベル（`level: :a` など）が 23 件、文字列でもセグメント配列でもないデータが 7 件です（[Ruby との違い](#ruby-との違い)を参照）。rqrcode の spec からは `as_png` の呼び出しを 1 件だけ除外しました。`file` に 8 ビットのトゥルーカラー、インターレースでの出力を求めるもので、簡略化した PNG エンコーダーでは対応していません。
 
 ## ベンチマーク
 
@@ -464,6 +464,7 @@ cd benches/ruby && bundle install && bundle exec ruby bench.rb
 | `file` 用の `as_png(color_mode:, bit_depth:, interlace:)` | 使えない。`file` は常に 1 ビットのグレースケール（gem のデフォルト） | PNG エンコーダーを簡略化したため。色を残すには `png.save(path)` |
 | `png.to_s` は最小のエンコード（グレースケール、インデックス、RGB など）を選ぶ | 白黒なら 1 ビットのグレースケール、それ以外は 8 ビットの RGBA | ピクセルは同じ、ファイルは大きくなることがある |
 | 255 を超える色成分や 32 ビットを超える数字の文字列は、32 ビットに収まらないピクセルになる | `Error::Png` | ピクセルは `u32` |
+| ピクセル数がオーバーフローする、または確保できない `as_png` のサイズ（例：`size: 2**40`）でも画像を作ろうとする | `Error::Png("PNG size is too large")`（gem にないメッセージ） | Rust は panic しない |
 
 ## API ドキュメント
 

@@ -11,7 +11,7 @@
 
 **loco_rqrcode** là thư viện tạo mã QR và xuất ra nhiều định dạng khác nhau. Đây là bản port không chính thức sang Rust của gem Ruby [rqrcode](https://github.com/whomwah/rqrcode) (rqrcode 3.2.0 / rqrcode_core 2.1.0), không liên quan đến tác giả gốc.
 
-Đã quen rqrcode thì dùng crate này không cần học thêm: cùng tên method, cùng tên option, cùng giá trị mặc định, và **output trùng từng byte**. Điều này được kiểm chứng bằng fixture sinh từ chính gem thật. Crate được làm cho người dùng [Loco](https://loco.rs), nhưng dùng được trong mọi project Rust.
+Đã quen rqrcode thì dùng crate này không cần học thêm: cùng tên method, cùng tên option, cùng giá trị mặc định, và **output trùng từng byte** (với PNG: ảnh trùng từng pixel). Điều này được kiểm chứng bằng fixture sinh từ chính gem thật. Crate được làm cho người dùng [Loco](https://loco.rs), nhưng dùng được trong mọi project Rust.
 
 https://github.com/user-attachments/assets/beb228dd-481c-4c4f-b192-9cd9ba20d039
 
@@ -402,7 +402,7 @@ pub fn routes() -> Routes {
 
 ## Độ tương thích
 
-Mọi ca dưới đây được sinh bằng cách chạy gem thật (Ruby 3.2.1, rqrcode 3.2.0, rqrcode_core 2.1.0), và output Rust phải trùng từng byte. Script sinh fixture được giữ ở tag [`ruby-fixtures-3.2.0-png`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0-png/fixtures/ruby).
+Mọi ca dưới đây được sinh bằng cách chạy gem thật (Ruby 3.2.1, rqrcode 3.2.0, rqrcode_core 2.1.0), và output Rust phải trùng từng byte (với file PNG: giải mã ra cùng pixel). Script sinh fixture được giữ ở tag [`ruby-fixtures-3.2.0-png`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0-png/fixtures/ruby).
 
 | Tính năng | Số ca | Khớp |
 |---|---|---|
@@ -418,7 +418,7 @@ Với `as_png`, ảnh trả về được so tuyệt đối (kích thước và 
 
 Test cũng sẽ fail nếu fixture thiếu bất kỳ tổ hợp nào trong 40 version × 4 level, hoặc thiếu một trong 8 mask.
 
-Mọi lời gọi trong bộ test gốc của hai gem đều được chạy lại, trừ 30 lời gọi của rqrcode_core không viết được bằng Rust: 23 lời gọi có level không hợp lệ (`level: :a`...) và 7 lời gọi có data không phải chuỗi hay mảng segment (xem [Khác biệt so với Ruby](#khác-biệt-so-với-ruby)). Không bỏ lời gọi nào từ bộ spec của rqrcode.
+Mọi lời gọi trong bộ test gốc của hai gem đều được chạy lại, trừ 30 lời gọi của rqrcode_core không viết được bằng Rust: 23 lời gọi có level không hợp lệ (`level: :a`...) và 7 lời gọi có data không phải chuỗi hay mảng segment (xem [Khác biệt so với Ruby](#khác-biệt-so-với-ruby)). Từ bộ spec của rqrcode, có 1 lời gọi `as_png` bị bỏ: nó yêu cầu `file` ghi ra PNG truecolor 8-bit có interlace, điều mà encoder PNG đơn giản không hỗ trợ.
 
 ## Benchmark
 
@@ -465,6 +465,7 @@ Mọi hành vi Ruby dưới đây đều đã được kiểm bằng cách chạ
 | `as_png(color_mode:, bit_depth:, interlace:)` cho `file` | Không có; `file` luôn ghi xám 1-bit (mặc định của gem) | Encoder PNG được làm đơn giản; muốn giữ màu thì dùng `png.save(path)` |
 | `png.to_s` chọn cách mã hóa nhỏ nhất (xám, bảng index, RGB...) | Xám 1-bit nếu chỉ có đen trắng, ngược lại RGBA 8-bit | Pixel như nhau, file có thể lớn hơn |
 | Thành phần màu lớn hơn 255, hoặc chuỗi số vượt 32 bit, cho ra pixel không vừa 32 bit | `Error::Png` | Pixel kiểu `u32` |
+| Kích thước `as_png` làm tràn số pixel hoặc không cấp phát nổi (ví dụ `size: 2**40`) vẫn cố tạo ảnh | `Error::Png("PNG size is too large")` (message tự đặt, không có trong gem) | Rust không panic |
 
 ## Tài liệu API
 

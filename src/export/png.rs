@@ -428,12 +428,16 @@ pub struct Png {
 }
 
 impl Png {
-    fn new(width: usize, height: usize, fill: u32) -> Self {
-        Png {
+    // Not in Ruby: sizes whose pixel count does not fit in memory are an
+    // error here instead of a panic.
+    fn new(width: usize, height: usize, fill: u32) -> Result<Self> {
+        let mut pixels = alloc_pixels(width, height)?;
+        pixels.resize(width * height, fill);
+        Ok(Png {
             width,
             height,
-            pixels: vec![fill; width * height],
-        }
+            pixels,
+        })
     }
 
     pub fn width(&self) -> usize {
@@ -503,10 +507,11 @@ impl Png {
         if new_width == 0 || new_height == 0 {
             return Err(Error::Png("divided by 0".into()));
         }
+        // Allocated first: it rejects sizes too large for the i64 maths in steps().
+        let mut pixels = alloc_pixels(new_width, new_height)?;
         let steps_x = Self::steps(self.width, new_width);
         let steps_y = Self::steps(self.height, new_height);
         let len = self.pixels.len() as i64;
-        let mut pixels = Vec::with_capacity(new_width * new_height);
         for &y in &steps_y {
             for &x in &steps_x {
                 // ruby: @pixels[y * width + x], where a negative index counts
@@ -548,23 +553,36 @@ impl QRCode {
 
         let (mut png, module_px_size, border_px) = if googleis {
             let total_image_size = options.size.unwrap_or(120);
-            let module_px_size = total_image_size / (module_count + 2 * border_modules);
+            let module_px_size = total_image_size
+                / border_modules
+                    .checked_mul(2)
+                    .and_then(|b| b.checked_add(module_count))
+                    .ok_or_else(too_large)?;
             let img_size = module_px_size * module_count;
             let border_px = (total_image_size - img_size) / 2;
             (
-                Png::new(total_image_size, total_image_size, fill),
+                Png::new(total_image_size, total_image_size, fill)?,
                 module_px_size,
                 border_px,
             )
         } else {
-            let total_border = border_modules * 2;
+            let total_border = border_modules.checked_mul(2).ok_or_else(too_large)?;
             let module_px_size = match options.resize_gte_to {
-                Some(gte) => gte.div_ceil(module_count + total_border),
+                Some(gte) => gte.div_ceil(
+                    module_count
+                        .checked_add(total_border)
+                        .ok_or_else(too_large)?,
+                ),
                 None => options.module_px_size.unwrap_or(6),
             };
-            let border_px = border_modules * module_px_size;
-            let total = module_px_size * module_count + border_px * 2;
-            (Png::new(total, total, fill), module_px_size, border_px)
+            let border_px = border_modules
+                .checked_mul(module_px_size)
+                .ok_or_else(too_large)?;
+            let total = module_px_size
+                .checked_mul(module_count)
+                .and_then(|img| border_px.checked_mul(2)?.checked_add(img))
+                .ok_or_else(too_large)?;
+            (Png::new(total, total, fill)?, module_px_size, border_px)
         };
 
         for (x, row) in self.qrcode().modules().iter().enumerate() {
@@ -597,6 +615,22 @@ impl QRCode {
 }
 
 const DEFAULT_COMPRESSION: u8 = 6;
+
+fn too_large() -> Error {
+    Error::Png("PNG size is too large".into())
+}
+
+// An empty buffer able to hold width * height pixels, or an error when that
+// count overflows or cannot be allocated.
+fn alloc_pixels(width: usize, height: usize) -> Result<Vec<u32>> {
+    let count = width
+        .checked_mul(height)
+        .filter(|n| *n <= isize::MAX as usize / 8)
+        .ok_or_else(too_large)?;
+    let mut pixels = Vec::new();
+    pixels.try_reserve_exact(count).map_err(|_| too_large())?;
+    Ok(pixels)
+}
 
 fn write_file(path: &Path, bytes: &[u8]) -> Result<()> {
     std::fs::write(path, bytes).map_err(|e| Error::Png(format!("{}: {e}", path.display())))
