@@ -1,15 +1,15 @@
 [package]
 name = "loco_rqrcode"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.85"
-description = "Unofficial Rust port of the rqrcode Ruby gem, with byte-identical output"
+description = "QR code generation and rendering (SVG, PNG, ANSI, HTML, text), inspired by the rqrcode Ruby gem"
 license = "MIT"
 repository = "https://github.com/tms-vunguyen1/loco_rqrcode"
 homepage = "https://github.com/tms-vunguyen1/loco_rqrcode"
 documentation = "https://docs.rs/loco_rqrcode"
 readme = "README.md"
-keywords = ["qrcode", "qr", "rqrcode", "svg", "loco"]
+keywords = ["qrcode", "qr", "svg", "png", "loco"]
 categories = ["encoding", "multimedia::images"]
 include = ["src/**", "README.md", "README.ja.md", "README.vi.md", "LICENSE"]
 
@@ -24,14 +24,14 @@ miniz_oxide = { version = "0.9.1", optional = true }
 [dev-dependencies]
 png = "0.18.1"
 sha2 = "0.10"
-serde_json = "1.0.157"
+rqrr = { version = "0.11", default-features = false }
 
-# The fixture suite encodes ~2000 codes up to version 40; unoptimised it is slow.
+# The tests encode thousands of codes up to version 40; unoptimised that is slow.
 [profile.test]
 opt-level = 2
 
 [[bench]]
-name = "compare"
+name = "bench"
 harness = false
 
 [package.metadata.docs.rs]

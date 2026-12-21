@@ -1,5 +1,5 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_code.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use std::fmt;
 
@@ -10,17 +10,16 @@ use super::qr_rs_block::QRRSBlock;
 use super::qr_segment::{QRSegment, Writer};
 use super::qr_util;
 
-/// Errors raised by the gem. Messages are identical to the Ruby ones.
+/// Errors returned by this crate.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum Error {
-    /// `RQRCodeCore::QRCodeArgumentError`
+    /// Invalid input: data that does not fit the mode, a size out of range.
     Argument(String),
-    /// `RQRCodeCore::QRCodeRunTimeError`
+    /// The data does not fit: too long for the size, or for any size up to `max_size`.
     RunTime(String),
-    /// What `as_png` raises in Ruby through ChunkyPNG (`ArgumentError` for an
-    /// unknown colour, `ZeroDivisionError` for `resize_exactly_to: 0`), and
-    /// I/O errors when writing `file`.
+    /// From `as_png`: an unknown colour, `resize_exactly_to: 0`, a size too
+    /// large, or an I/O error when writing `file`.
     Png(String),
 }
 
@@ -36,7 +35,6 @@ impl std::error::Error for Error {}
 
 pub type Result<T> = std::result::Result<T, Error>;
 
-// ruby: QRMODE (the discriminant is the 4-bit mode indicator)
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum QRMode {
     Number = 1,
@@ -44,7 +42,7 @@ pub(crate) enum QRMode {
     EightBitByte = 4,
 }
 
-/// Error correction level, Ruby's `:l`, `:m`, `:q`, `:h`.
+/// Error correction level: L (7%), M (15%), Q (25%), H (30%, the default).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Level {
     L,
@@ -54,7 +52,6 @@ pub enum Level {
 }
 
 impl Level {
-    // ruby: QRERRORCORRECTLEVEL
     fn value(self) -> u8 {
         match self {
             Level::L => 1,
@@ -74,7 +71,7 @@ impl Level {
     }
 }
 
-/// Encoding mode, Ruby's `:number`, `:alphanumeric`, `:byte_8bit`.
+/// Encoding mode. Detected from the data when not given.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Mode {
     Number,
@@ -102,7 +99,7 @@ impl From<QRMode> for Mode {
     }
 }
 
-/// One entry of a multi-segment input, Ruby's `{ data: "foo", mode: :byte_8bit }`.
+/// One part of a multi-segment input, each with its own mode.
 #[derive(Clone, Copy, Debug)]
 pub struct Segment<'a> {
     pub data: &'a str,
@@ -168,7 +165,8 @@ impl From<Vec<Segment<'_>>> for Data {
     }
 }
 /// Options for `QRCode::new`: `size`, `max_size`, `level`, `mode`.
-/// Unset options fall back to the Ruby defaults.
+/// Unset options use the defaults: smallest size that fits, `max_size` 40,
+/// level H, mode detected from the data.
 #[derive(Default, Clone, Debug)]
 pub struct QRCodeOptions {
     size: Option<usize>,
@@ -196,11 +194,9 @@ impl QRCodeOptions {
     }
 }
 
-// ruby: QRPOSITIONPATTERNLENGTH, QRFORMATINFOLENGTH
 const QRPOSITIONPATTERNLENGTH: usize = (7 + 1) * 2 + 1;
 const QRFORMATINFOLENGTH: usize = 15;
 
-// ruby: QRMAXBITS, rows in the order L, M, Q, H
 const QRMAXBITS: [[usize; 40]; 4] = [
     // l
     [
@@ -249,7 +245,7 @@ impl DataList {
 
 type Grid = Vec<Vec<Option<bool>>>;
 
-/// Port of `RQRCodeCore::QRCode`.
+/// The encoded QR code: its modules, version, mode and error correction level.
 pub struct QRCode {
     modules: Vec<Vec<bool>>,
     module_count: usize,
@@ -259,7 +255,7 @@ pub struct QRCode {
     mode: Mode,
 }
 
-// Mutable state used while building, mirrors the Ruby instance variables.
+// Mutable state used while building.
 struct Builder {
     modules: Grid,
     module_count: usize,
@@ -271,7 +267,7 @@ struct Builder {
 }
 
 impl QRCode {
-    /// Ruby: `RQRCodeCore::QRCode.new(data, size:, max_size:, level:, mode:)`.
+    /// Encodes `data` with the options `size`, `max_size`, `level`, `mode`.
     pub fn new(
         data: impl Into<Data>,
         options: impl FnOnce(QRCodeOptions) -> QRCodeOptions,
@@ -307,9 +303,8 @@ impl QRCode {
             SegData::Multi(segs) => DataList::Multi(QRMulti::new(segs.clone())),
             SegData::Single(seg) => DataList::Single(seg.writer()?),
         };
-        // Not in Ruby: a size outside 1..=40 that got this far makes Ruby crash
-        // with NoMethodError inside `make`. Checked here, after the writer, so
-        // errors Ruby does raise first (e.g. "Not a numeric string") still win.
+        // Checked after the writer, so invalid data (e.g. "Not a numeric
+        // string") is reported before an invalid size.
         if size == 0 || size > qr_util::max_size() {
             return Err(Error::Argument(format!(
                 "Given size must be between 1 and {}",
@@ -317,7 +312,6 @@ impl QRCode {
             )));
         }
         let module_count = size * 4 + QRPOSITIONPATTERNLENGTH;
-        // ruby: QRCode#mode
         let mode = match &data_list {
             DataList::Single(Writer::Number(_)) => Mode::Number,
             DataList::Single(Writer::AlphaNumk(_)) => Mode::Alphanumeric,
@@ -349,7 +343,7 @@ impl QRCode {
         })
     }
 
-    /// Ruby: `checked?(row, col)`.
+    /// Whether the module at `row`, `col` is dark.
     pub fn checked(&self, row: usize, col: usize) -> Result<bool> {
         if row >= self.module_count || col >= self.module_count {
             return Err(Error::RunTime(format!(
@@ -375,7 +369,7 @@ impl QRCode {
         self.level
     }
 
-    /// Ruby: `multi_segment?`.
+    /// Whether the code was built from several segments.
     pub fn multi_segment(&self) -> bool {
         self.multi_segment
     }
@@ -384,7 +378,8 @@ impl QRCode {
         self.mode
     }
 
-    /// Ruby: `to_s(dark: "x", light: " ", quiet_zone_size: 0)`.
+    /// Plain text, one string per module: `dark` (default `"x"`), `light`
+    /// (default `" "`), with `quiet_zone_size` modules of margin (default 0).
     pub fn to_s(&self, options: impl FnOnce(ToSOptions) -> ToSOptions) -> String {
         let options = options(ToSOptions::default());
         let dark = options.dark.as_deref().unwrap_or("x");
@@ -403,9 +398,8 @@ impl QRCode {
             })
             .collect();
 
-        // ruby: light * (rows.first.length / light.size), lengths in characters.
-        // Not in Ruby: an empty `light` raises ZeroDivisionError there; here
-        // the quiet rows are empty instead.
+        // Quiet rows repeat `light` as many times as it fits in the first row
+        // (lengths in characters); an empty `light` gives empty quiet rows.
         for _ in 0..quiet_zone_size {
             let first_len = rows[0].chars().count();
             let count = first_len.checked_div(light.chars().count()).unwrap_or(0);
@@ -441,7 +435,6 @@ impl ToSOptions {
     }
 }
 
-// ruby: QRCode#minimum_version
 fn minimum_version(data: &SegData, level: Level, limit: usize, version: usize) -> Result<usize> {
     let mut version = version;
     loop {
@@ -460,8 +453,8 @@ fn minimum_version(data: &SegData, level: Level, limit: usize, version: usize) -
             }
             SegData::Single(seg) => seg.size(version)?,
         };
-        // Ruby compares against nil past version 40, but get_length_in_bits
-        // has already raised "Unknown version" by then.
+        // Past version 40, get_length_in_bits has already returned
+        // "Unknown version", so the index stays in range.
         let max_size_bits = QRMAXBITS[level.index()][version - 1];
         if size_bits < max_size_bits {
             return Ok(version);
@@ -616,7 +609,6 @@ impl Builder {
         let mut bit_index: i32 = 7;
         let mut byte_index = 0;
 
-        // ruby: (@module_count - 1).step(1, -2) do |col|
         for start in (1..n).rev().step_by(2) {
             let mut col = start;
             if col <= 6 {
@@ -652,12 +644,10 @@ impl Builder {
     }
 }
 
-// ruby: QRCode.count_max_data_bits
 fn count_max_data_bits(rs_blocks: &[QRRSBlock]) -> usize {
     rs_blocks.iter().map(|b| b.data_count).sum::<usize>() * 8
 }
 
-// ruby: QRCode.create_data
 fn create_data(
     version: usize,
     error_correct_level: u8,
@@ -682,7 +672,6 @@ fn create_data(
     create_bytes(&buffer, &rs_blocks)
 }
 
-// ruby: QRCode.create_bytes
 fn create_bytes(buffer: &QRBitBuffer, rs_blocks: &[QRRSBlock]) -> Result<Vec<Option<u32>>> {
     let mut offset = 0;
     let mut max_dc_count = 0;

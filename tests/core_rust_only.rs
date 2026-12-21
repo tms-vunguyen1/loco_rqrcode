@@ -1,5 +1,4 @@
-//! Behaviour where Ruby crashes (NoMethodError) instead of raising a gem
-//! error, so there is no fixture: Rust must return an error, never panic.
+//! Invalid sizes: every one must give an error, never a panic.
 
 use loco_rqrcode::{Error, Mode, QRCode, Segment, kw};
 
@@ -18,7 +17,7 @@ fn invalid_sizes_return_errors_without_panicking() {
                 );
             }
 
-            // Ruby raises the writer's error before reaching the crash.
+            // Invalid data is reported before the invalid size.
             let r = QRCode::new(
                 "abc",
                 kw! {mode: Mode::Number, size: size, max_size: max_size},

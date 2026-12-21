@@ -1,5 +1,5 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_bit_buffer.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use super::qr_code::{QRMode, Result};
 use super::qr_util::get_length_in_bits;
@@ -22,7 +22,6 @@ impl QRBitBuffer {
         }
     }
 
-    // ruby: QRBitBuffer#put (rszf on a non-negative value is a plain shift)
     pub(crate) fn put(&mut self, num: u32, length: usize) {
         for i in 0..length {
             self.put_bit((num >> (length - i - 1)) & 1 == 1);

@@ -1,6 +1,6 @@
-//! Port of `RQRCode::Export`: the renderers mixed into `RQRCode::QRCode`.
+//! The renderers of [`crate::QRCode`].
 
-// Index loops are kept to mirror the Ruby source line by line.
+// Index loops follow the grid coordinates.
 #![allow(clippy::needless_range_loop)]
 
 mod ansi;

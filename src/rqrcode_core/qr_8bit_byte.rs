@@ -1,5 +1,5 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_8bit_byte.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use super::qr_bit_buffer::QRBitBuffer;
 use super::qr_code::Result;

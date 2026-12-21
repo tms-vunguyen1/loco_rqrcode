@@ -1,5 +1,5 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_numeric.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use super::qr_bit_buffer::QRBitBuffer;
 use super::qr_code::{Error, Result};
@@ -21,7 +21,7 @@ impl QRNumeric {
         })
     }
 
-    // Digits are single-byte, so checking bytes equals Ruby's `data.chars` check.
+    // Digits are single-byte, so checking bytes checks characters.
     pub(crate) fn valid_data(data: &[u8]) -> bool {
         data.iter().all(u8::is_ascii_digit)
     }
@@ -37,7 +37,6 @@ impl QRNumeric {
         Ok(())
     }
 
-    // ruby: NUMBER_LENGTH
     pub(crate) fn get_bit_length(length: usize) -> usize {
         match length {
             3 => 10,

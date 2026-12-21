@@ -1,5 +1,5 @@
-// Ported from rqrcode_core 2.1.0, lib/rqrcode_core/qrcode/qr_util.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode_core, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use super::qr_code::{Error, QRMode, Result};
 use super::qr_math::gexp;
@@ -59,12 +59,10 @@ const DEMERIT_POINTS_4: f64 = 10.0;
 
 type Modules = [Vec<Option<bool>>];
 
-// ruby: QRUtil.max_size
 pub(crate) fn max_size() -> usize {
     PATTERN_POSITION_TABLE.len()
 }
 
-// ruby: QRUtil.get_bch_format_info
 pub(crate) fn get_bch_format_info(data: u32) -> u32 {
     let mut d = data << 10;
     while get_bch_digit(d) >= get_bch_digit(G15) {
@@ -73,7 +71,6 @@ pub(crate) fn get_bch_format_info(data: u32) -> u32 {
     ((data << 10) | d) ^ G15_MASK
 }
 
-// ruby: QRUtil.get_bch_version
 pub(crate) fn get_bch_version(data: u32) -> u32 {
     let mut d = data << 12;
     while get_bch_digit(d) >= get_bch_digit(G18) {
@@ -82,7 +79,6 @@ pub(crate) fn get_bch_version(data: u32) -> u32 {
     (data << 12) | d
 }
 
-// ruby: QRUtil.get_bch_digit (rszf on a non-negative value is a plain shift)
 fn get_bch_digit(mut data: u32) -> u32 {
     let mut digit = 0;
     while data != 0 {
@@ -92,12 +88,10 @@ fn get_bch_digit(mut data: u32) -> u32 {
     digit
 }
 
-// ruby: QRUtil.get_pattern_positions
 pub(crate) fn get_pattern_positions(version: usize) -> &'static [usize] {
     PATTERN_POSITION_TABLE[version - 1]
 }
 
-// ruby: QRMASKCOMPUTATIONS via QRUtil.get_mask
 pub(crate) fn get_mask(mask_pattern: u32, i: usize, j: usize) -> bool {
     match mask_pattern {
         0 => (i + j) % 2 == 0,
@@ -111,7 +105,6 @@ pub(crate) fn get_mask(mask_pattern: u32, i: usize, j: usize) -> bool {
     }
 }
 
-// ruby: QRUtil.get_error_correct_polynomial
 pub(crate) fn get_error_correct_polynomial(error_correct_length: usize) -> Result<QRPolynomial> {
     let mut a = QRPolynomial::new(&[Some(1)], 0)?;
     for i in 0..error_correct_length {
@@ -120,7 +113,6 @@ pub(crate) fn get_error_correct_polynomial(error_correct_length: usize) -> Resul
     Ok(a)
 }
 
-// ruby: QRUtil.get_length_in_bits
 pub(crate) fn get_length_in_bits(mode: QRMode, version: usize) -> Result<usize> {
     if version > 40 {
         return Err(Error::RunTime(format!("Unknown version: {version}")));
@@ -140,7 +132,6 @@ pub(crate) fn get_length_in_bits(mode: QRMode, version: usize) -> Result<usize> 
     Ok(bits[macro_version])
 }
 
-// ruby: QRUtil.get_lost_points (Integer + Float in Ruby gives a Float)
 pub(crate) fn get_lost_points(modules: &Modules) -> f64 {
     let ints = demerit_points_1_same_color(modules)
         + demerit_points_2_full_blocks(modules)
@@ -216,7 +207,7 @@ fn demerit_points_2_full_blocks(modules: &Modules) -> u64 {
     demerit_points
 }
 
-// Ruby truthiness: only `true` is dark; nil and false are not.
+// Only `Some(true)` is dark; unset and light modules are not.
 fn t(m: Option<bool>) -> bool {
     m == Some(true)
 }

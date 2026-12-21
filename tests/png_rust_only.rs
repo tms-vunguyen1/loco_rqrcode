@@ -1,5 +1,4 @@
-//! as_png inputs whose sizes overflow: Ruby would build bignum-sized images or
-//! run out of memory; Rust must return Error::Png, never panic.
+//! as_png sizes that overflow must return Error::Png, never panic.
 #![cfg(feature = "png")]
 
 use loco_rqrcode::{Error, QRCode, kw};
@@ -23,7 +22,7 @@ fn overflowing_sizes_return_errors_without_panicking() {
             );
         }
         // A huge quiet zone in a 120 px image leaves 0 px per module: a blank
-        // 120 x 120 image, as in Ruby, unless 2 * n itself overflows.
+        // 120 x 120 image, unless 2 * n itself overflows.
         match qr.as_png(kw! {size: 120, border_modules: n}) {
             Ok(png) => assert_eq!((png.width(), png.height()), (120, 120)),
             Err(e) => assert!(matches!(e, Error::Png(_))),

@@ -1,24 +1,22 @@
-// Ported from rqrcode 3.2.0, lib/rqrcode/export/png.rb, and the parts of
-// chunky_png 1.4.0 it relies on: colour parsing (color.rb), the canvas and the
-// nearest-neighbour resize (canvas/resampling.rb).
-// rqrcode: Copyright (c) 2008 Duncan Robertson. MIT License.
-// chunky_png: Copyright (c) 2010-2019 Willem van Bergen. MIT License. See LICENSE.
+// Derived from rqrcode, Copyright (c) 2008 Duncan Robertson, and chunky_png
+// (colour parsing, canvas, nearest-neighbour resize), Copyright (c) 2010-2019
+// Willem van Bergen. MIT License, see LICENSE.
 
 use std::path::{Path, PathBuf};
 
 use crate::{Error, QRCode, Result};
 
-/// A colour for `as_png`, parsed with ChunkyPNG's rules (`ChunkyPNG::Color(...)`):
+/// A colour for `as_png`:
 ///
-/// | Ruby | Rust |
+/// | Form | Examples |
 /// |---|---|
-/// | `"red"`, `"Light Blue @ 0.5"`, `"#fc0000"`, `"fc0"`, `"123"` | `"red"` (any `&str`/`String`) |
-/// | `0xff0000ff` | `0xff0000ffu32` |
-/// | `["red", 128]` | `("red", 128)` |
-/// | `[255, 0, 0]` | `(255, 0, 0)` |
-/// | `[255, 0, 0, 128]` | `(255, 0, 0, 128)` |
+/// | Name, optionally with an opacity | `"red"`, `"Light Blue"`, `"red @ 0.5"` |
+/// | Hex, optionally with alpha | `"#fc0000"`, `"fc0"`, `"0xfc0000"`, `"#fc000080"` |
+/// | Integer `0xRRGGBBAA` | `0xff0000ffu32`, `"4278190335"` |
+/// | Colour and alpha | `("red", 128)` |
+/// | RGB, RGBA | `(255, 0, 0)`, `(255, 0, 0, 128)` |
 ///
-/// As in ChunkyPNG, a string of digits is a decimal integer: `"000"` is
+/// A string of digits is a decimal integer: `"000"` is
 /// `0`, transparent black, not the hex colour `#000`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum PngColor {
@@ -61,7 +59,6 @@ impl From<(i64, i64, i64, i64)> for PngColor {
 }
 
 impl PngColor {
-    // ruby: ChunkyPNG::Color(*args)
     fn value(&self) -> Result<u32> {
         match self {
             PngColor::Parse(s) => parse(s),
@@ -73,8 +70,7 @@ impl PngColor {
     }
 }
 
-// ruby: Color.rgba; not in Ruby: components outside 0..=255 are an error
-// instead of a pixel value that does not fit in 32 bits.
+// Components outside 0..=255 are an error.
 fn rgba(r: i64, g: i64, b: i64, a: i64) -> Result<u32> {
     let all = [r, g, b, a];
     if all.iter().any(|c| !(0..=255).contains(c)) {
@@ -85,10 +81,9 @@ fn rgba(r: i64, g: i64, b: i64, a: i64) -> Result<u32> {
     Ok((r << 24 | g << 16 | b << 8 | a) as u32)
 }
 
-// ruby: ChunkyPNG::Color.parse, in the same order: digits, hex, HTML name.
 fn parse(source: &str) -> Result<u32> {
     if !source.is_empty() && source.bytes().all(|b| b.is_ascii_digit()) {
-        // Not in Ruby: an integer that does not fit in 32 bits is an error.
+        // An integer that does not fit in 32 bits is an error.
         return source
             .parse::<u32>()
             .map_err(|_| Error::Png(format!("Colour {source} does not fit in 32 bits")));
@@ -106,11 +101,10 @@ fn parse(source: &str) -> Result<u32> {
     }
     Err(Error::Png(format!(
         "Don't know how to create a color from {}!",
-        ruby_inspect(source)
+        quoted(source)
     )))
 }
 
-// ruby: HEX3_COLOR_REGEXP / HEX6_COLOR_REGEXP and Color.from_hex
 fn from_hex(source: &str) -> Option<u32> {
     let s = source.strip_prefix('#').or_else(|| {
         source
@@ -132,8 +126,8 @@ fn from_hex(source: &str) -> Option<u32> {
     }
 }
 
-// ruby: HTML_COLOR_REGEXP = /^([a-z][a-z_ ]+[a-z])(?:\ ?\@\ ?(1\.0|0\.\d+))?$/i
-// Returns the name part and the opacity byte ((x.to_f * 255.0).round, or 0xff).
+// A colour name, optionally followed by " @ 0.5" (or "@0.5", "@ 1.0"...).
+// Returns the name part and the opacity byte (round(x * 255), or 0xff).
 fn html_color_parts(source: &str) -> Option<(&str, u32)> {
     let (name, opacity) = match source.find('@') {
         None => (source, 0xff),
@@ -161,8 +155,8 @@ fn html_color_parts(source: &str) -> Option<(&str, u32)> {
     ok.then_some((name, opacity))
 }
 
-// Ruby's String#inspect, for the characters a colour string can hold.
-fn ruby_inspect(s: &str) -> String {
+// Quoted and escaped, for error messages.
+fn quoted(s: &str) -> String {
     let mut out = String::from("\"");
     for c in s.chars() {
         match c {
@@ -330,12 +324,12 @@ const PREDEFINED_COLORS: [(&str, u32); 147] = [
     ("yellowgreen", 0x9acd3200),
 ];
 
-/// Options for `as_png`, with rqrcode's names and defaults.
+/// Options for `as_png`.
 ///
 /// With no option at all, or with `size`, the image is sized like Google's
 /// Chart API (`size`, `border_modules`). With any other option it uses the
 /// original sizing (`module_px_size`, `border_modules`, `resize_gte_to`,
-/// `resize_exactly_to`), exactly as in Ruby.
+/// `resize_exactly_to`).
 #[derive(Default, Clone, Debug)]
 pub struct PngOptions {
     fill: Option<PngColor>,
@@ -386,14 +380,14 @@ impl PngOptions {
         self.resize_gte_to = Some(v);
         self
     }
-    /// Documented by rqrcode but never read by it: passing it only switches
-    /// to the original sizing, as any option other than `size` does.
+    /// Has no effect of its own: like any option other than `size`, passing
+    /// it selects the original sizing.
     pub fn border(mut self, v: usize) -> Self {
         self.border = Some(v);
         self
     }
-    /// Also save the image to this path, as 1-bit grayscale (rqrcode's
-    /// `color_mode: ChunkyPNG::COLOR_GRAYSCALE, bit_depth: 1`).
+    /// Also save the image to this path, as 1-bit grayscale (a pixel is white
+    /// when the top bit of its blue channel is set). Use [`Png::save`] to keep colours.
     pub fn file(mut self, v: impl Into<PathBuf>) -> Self {
         self.file = Some(v.into());
         self
@@ -418,7 +412,7 @@ impl PngOptions {
     }
 }
 
-/// Port of `ChunkyPNG::Image`, what `as_png` returns: RGBA pixels, row by
+/// What `as_png` returns: RGBA pixels, row by
 /// row, each one `0xRRGGBBAA`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Png {
@@ -428,8 +422,7 @@ pub struct Png {
 }
 
 impl Png {
-    // Not in Ruby: sizes whose pixel count does not fit in memory are an
-    // error here instead of a panic.
+    // Sizes whose pixel count does not fit in memory are an error, not a panic.
     fn new(width: usize, height: usize, fill: u32) -> Result<Self> {
         let mut pixels = alloc_pixels(width, height)?;
         pixels.resize(width * height, fill);
@@ -448,19 +441,18 @@ impl Png {
         self.height
     }
 
-    /// Ruby: `png.pixels`.
+    /// All pixels, row by row, each `0xRRGGBBAA`.
     pub fn pixels(&self) -> &[u32] {
         &self.pixels
     }
 
-    /// Ruby: `png[x, y]`.
+    /// The pixel at `x`, `y`, if inside the image.
     pub fn get_pixel(&self, x: usize, y: usize) -> Option<u32> {
         (x < self.width && y < self.height).then(|| self.pixels[y * self.width + x])
     }
 
-    /// Ruby: `png.to_s` / `png.to_blob`. Lossless: 1-bit grayscale when the
-    /// image is only opaque black and white, 8-bit RGBA otherwise. (ChunkyPNG
-    /// may pick another encoding, e.g. indexed; the pixels decoded are the same.)
+    /// The image as PNG bytes. Lossless: 1-bit grayscale when the image is
+    /// only opaque black and white, 8-bit RGBA otherwise.
     pub fn to_blob(&self) -> Vec<u8> {
         let gray = self
             .pixels
@@ -469,18 +461,18 @@ impl Png {
         encode(self, gray, DEFAULT_COMPRESSION)
     }
 
-    /// Ruby: `png.to_s`, same as [`Png::to_blob`].
+    /// Same as [`Png::to_blob`].
     pub fn to_s(&self) -> Vec<u8> {
         self.to_blob()
     }
 
-    /// Ruby: `png.save(path)`, with the encoding of [`Png::to_blob`].
+    /// Writes [`Png::to_blob`] to `path`.
     pub fn save(&self, path: impl AsRef<Path>) -> Result<()> {
         write_file(path.as_ref(), &self.to_blob())
     }
 
-    // ruby: Canvas::Resampling#steps_residues and #steps, with Ruby's
-    // floored integer division (the offset is negative when enlarging).
+    // Source index for each destination index, with floored integer
+    // division (the offset is negative when enlarging).
     fn steps(width: usize, new_width: usize) -> Vec<i64> {
         let (width, new_width) = (width as i64, new_width as i64);
         let base_step = width / new_width;
@@ -502,7 +494,6 @@ impl Png {
         steps
     }
 
-    // ruby: Canvas::Resampling#resample_nearest_neighbor (alias resize)
     fn resize(&self, new_width: usize, new_height: usize) -> Result<Png> {
         if new_width == 0 || new_height == 0 {
             return Err(Error::Png("divided by 0".into()));
@@ -514,8 +505,7 @@ impl Png {
         let len = self.pixels.len() as i64;
         for &y in &steps_y {
             for &x in &steps_x {
-                // ruby: @pixels[y * width + x], where a negative index counts
-                // from the end. Not in Ruby: past either end it is nil there.
+                // A negative index counts from the end; past either end is an error.
                 let mut i = y * self.width as i64 + x;
                 if i < 0 {
                     i += len;
@@ -533,8 +523,8 @@ impl Png {
 }
 
 impl QRCode {
-    /// Ruby: `as_png(fill:, color:, size:, border_modules:, module_px_size:,
-    /// resize_exactly_to:, resize_gte_to:, file:, compression:)`.
+    /// A PNG image. Options: `fill`, `color`, `size`, `border_modules`,
+    /// `module_px_size`, `resize_exactly_to`, `resize_gte_to`, `file`, `compression`.
     pub fn as_png(&self, options: impl FnOnce(PngOptions) -> PngOptions) -> Result<Png> {
         let options = options(PngOptions::default());
         let googleis = options.is_empty() || options.size.is_some();
@@ -637,8 +627,8 @@ fn write_file(path: &Path, bytes: &[u8]) -> Result<()> {
 }
 
 // A minimal PNG writer: no filtering, no interlacing. `gray` writes 1-bit
-// grayscale with ChunkyPNG's rule (the top bit of the blue channel, which is
-// what `file:` produces in Ruby); otherwise 8-bit RGBA.
+// grayscale (white when the top bit of the blue channel is set); otherwise
+// 8-bit RGBA.
 fn encode(png: &Png, gray: bool, level: u8) -> Vec<u8> {
     let (bit_depth, color_type) = if gray { (1u8, 0u8) } else { (8, 6) };
     let mut raw = Vec::new();

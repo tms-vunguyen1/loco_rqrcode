@@ -1,6 +1,6 @@
-//! Port of the `rqrcode_core` gem: the QR encoder itself.
+//! The QR encoder: data to modules.
 
-// Index loops are kept to mirror the Ruby source line by line.
+// Index loops follow the structure of the encoding steps.
 #![allow(clippy::needless_range_loop)]
 
 mod qr_8bit_byte;

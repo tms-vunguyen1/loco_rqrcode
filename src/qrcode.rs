@@ -1,15 +1,15 @@
-// Ported from rqrcode 3.2.0, lib/rqrcode/qrcode/qrcode.rb
-// Copyright (c) 2008 Duncan Robertson. MIT License, see LICENSE.
+// Derived from rqrcode, Copyright (c) 2008 Duncan Robertson.
+// MIT License, see LICENSE.
 
 use crate::rqrcode_core::{self, Data, QRCodeOptions, Result, ToSOptions};
 
-/// Port of `RQRCode::QRCode`: wraps the core code and adds the renderers.
+/// A QR code, with its renderers: `to_s`, `as_ansi`, `as_html`, `as_svg`, `as_png`.
 pub struct QRCode {
     qrcode: rqrcode_core::QRCode,
 }
 
 impl QRCode {
-    /// Ruby: `RQRCode::QRCode.new(data, size:, max_size:, level:, mode:)`.
+    /// Encodes `data` with the options `size`, `max_size`, `level`, `mode`.
     pub fn new(
         data: impl Into<Data>,
         options: impl FnOnce(QRCodeOptions) -> QRCodeOptions,
@@ -19,18 +19,18 @@ impl QRCode {
         })
     }
 
-    /// Ruby: `qr.qrcode`.
+    /// The encoded code: modules, version, mode, error correction level.
     pub fn qrcode(&self) -> &rqrcode_core::QRCode {
         &self.qrcode
     }
 
-    /// Ruby: `qr.modules` (deprecated there too).
+    /// The module matrix.
     #[deprecated(note = "use qrcode().modules()")]
     pub fn modules(&self) -> &[Vec<bool>] {
         self.qrcode.modules()
     }
 
-    /// Ruby: `qr.to_s(dark:, light:, quiet_zone_size:)`, delegated to the core.
+    /// Plain text, one string per module; see [`rqrcode_core::QRCode::to_s`].
     pub fn to_s(&self, options: impl FnOnce(ToSOptions) -> ToSOptions) -> String {
         self.qrcode.to_s(options)
     }
