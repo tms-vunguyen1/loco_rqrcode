@@ -402,7 +402,7 @@ pub fn routes() -> Routes {
 
 ## Độ tương thích
 
-Mọi ca dưới đây được sinh bằng cách chạy gem thật (Ruby 3.2.1, rqrcode 3.2.0, rqrcode_core 2.1.0), và output Rust phải trùng từng byte. Script sinh fixture được giữ ở tag [`ruby-fixtures-3.2.0`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0/fixtures/ruby).
+Mọi ca dưới đây được sinh bằng cách chạy gem thật (Ruby 3.2.1, rqrcode 3.2.0, rqrcode_core 2.1.0), và output Rust phải trùng từng byte. Script sinh fixture được giữ ở tag [`ruby-fixtures-3.2.0-png`](https://github.com/tms-vunguyen1/loco_rqrcode/tree/ruby-fixtures-3.2.0-png/fixtures/ruby).
 
 | Tính năng | Số ca | Khớp |
 |---|---|---|
